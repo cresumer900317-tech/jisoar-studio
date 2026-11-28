@@ -129,9 +129,7 @@ section h2{font-size:24px;font-weight:800;letter-spacing:-.02em}
 /* 출입증 */
 .pass{margin-top:28px;display:flex;gap:18px;align-items:center;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;position:relative}
 .pass::before{content:"";position:absolute;top:-8px;left:50%;width:44px;height:14px;margin-left:-22px;border-radius:7px;background:var(--bg);border:1px solid var(--line)}
-.face{flex:none;width:72px;height:88px;border-radius:10px;background:linear-gradient(160deg,#f3efe8,#d9cfc2);display:grid;place-items:center;color:#4a4036}
-html[data-time="night"] .face{background:linear-gradient(160deg,#3a3f52,#262b3b);color:#e7e2da}
-.face svg{width:46px;height:46px}
+.face{flex:none;width:112px;height:110px;border-radius:10px;object-fit:cover;display:block}
 .pass dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
 .pass dt{color:var(--mut)}
 .pass dd{font-weight:700}
@@ -211,9 +209,7 @@ footer a{font-weight:700;color:var(--ink)}
     <div class="wrap">
       <h2>작업실 관리자</h2>
       <div class="pass">
-        <div class="face" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20 8 8l10 7m12 0 10-7-2 12"/><path d="M10 20c0 9 6 18 14 18s14-9 14-18c0-4-3-6-6-6H16c-3 0-6 2-6 6Z"/><path d="M19 25v1m10-1v1M22 31l2 1 2-1"/></svg>
-        </div>
+        <img class="face" src="assets/cats.jpg" alt="상자 위에 누운 하얀 랙돌과 상자 안을 내다보는 아기 랙돌" width="520" height="507">
         <div>
           <div class="t">STUDIO PASS</div>
           <dl>
