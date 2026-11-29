@@ -1,0 +1,939 @@
+{
+ "hangul": [
+  {
+   "weight": 1,
+   "inset": 0,
+   "keys": [
+    {
+     "id": "ㄱ",
+     "label": "ㄱ",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "up": "ㄲ",
+      "down": "#",
+      "left": "ㅋ",
+      "right": "ㅋ"
+     }
+    },
+    {
+     "id": "ㄴ",
+     "label": "ㄴ",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "up": "ㄸ",
+      "down": "ㄷ",
+      "left": "ㅌ",
+      "right": "ㅌ"
+     }
+    },
+    {
+     "id": "ㅢ",
+     "label": "ㅢ",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "tap": "ㅢ",
+     "swipes": {
+      "up": "ㅚ",
+      "down": "ㅟ",
+      "left": "ㅝ",
+      "right": "ㅘ"
+     },
+     "bends": {}
+    },
+    {
+     "id": "backspace",
+     "label": "⌫",
+     "role": "backspace",
+     "style": "function",
+     "weight": 0.42,
+     "swipes": {},
+     "symbol": "delete.left"
+    }
+   ]
+  },
+  {
+   "weight": 1,
+   "inset": 0,
+   "keys": [
+    {
+     "id": "ㄹ",
+     "label": "ㄹ",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "up": "^",
+      "down": "_",
+      "left": "=",
+      "right": "-"
+     }
+    },
+    {
+     "id": "ㅁ",
+     "label": "ㅁ",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "up": "ㅃ",
+      "down": "ㅂ",
+      "left": "ㅍ",
+      "right": "ㅍ"
+     }
+    },
+    {
+     "id": "ㅣ",
+     "label": "ㅣ",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "tap": "ㅣ",
+     "swipes": {
+      "up": "ㅗ",
+      "down": "ㅜ",
+      "left": "ㅓ",
+      "right": "ㅏ"
+     },
+     "bends": {
+      "left-right": "ㅕ",
+      "right-left": "ㅑ",
+      "down-up": "ㅠ",
+      "up-down": "ㅛ"
+     }
+    },
+    {
+     "id": "?",
+     "label": "?",
+     "role": "character",
+     "style": "function",
+     "weight": 0.42,
+     "swipes": {
+      "up": "!",
+      "down": "*",
+      "left": "+"
+     }
+    }
+   ]
+  },
+  {
+   "weight": 1,
+   "inset": 0,
+   "keys": [
+    {
+     "id": "ㅅ",
+     "label": "ㅅ",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "up": "ㅆ",
+      "down": "2",
+      "left": "1",
+      "right": "3"
+     }
+    },
+    {
+     "id": "ㅇ",
+     "label": "ㅇ",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "up": "❤️",
+      "down": "5",
+      "left": "4",
+      "right": "6"
+     }
+    },
+    {
+     "id": "ㅡ",
+     "label": "ㅡ",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "tap": "ㅡ",
+     "swipes": {
+      "up": "ㅙ",
+      "down": "ㅞ",
+      "left": "ㅔ",
+      "right": "ㅐ"
+     },
+     "bends": {
+      "left-right": "ㅖ",
+      "right-left": "ㅒ"
+     }
+    },
+    {
+     "id": ".",
+     "label": ".",
+     "role": "character",
+     "style": "function",
+     "weight": 0.42,
+     "swipes": {
+      "up": "\"",
+      "down": "'",
+      "left": ","
+     }
+    }
+   ]
+  },
+  {
+   "weight": 1,
+   "inset": 0,
+   "keys": [
+    {
+     "id": "ㅈ",
+     "label": "ㅈ",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "up": "ㅉ",
+      "down": "~",
+      "left": "ㅊ",
+      "right": "ㅊ"
+     }
+    },
+    {
+     "id": "ㅎ",
+     "label": "ㅎ",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "up": "0",
+      "down": "8",
+      "left": "7",
+      "right": "9"
+     }
+    },
+    {
+     "id": "dots",
+     "label": "··",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "tap": null,
+     "swipes": {
+      "up": "ㅛ",
+      "down": "ㅠ",
+      "left": "ㅕ",
+      "right": "ㅑ"
+     },
+     "bends": {
+      "left-right": "ㅖ",
+      "right-left": "ㅒ"
+     }
+    },
+    {
+     "id": "/",
+     "label": "/",
+     "role": "character",
+     "style": "function",
+     "weight": 0.42,
+     "swipes": {
+      "up": ":",
+      "down": ";",
+      "left": "@"
+     }
+    }
+   ]
+  },
+  {
+   "weight": 0.8,
+   "inset": 0,
+   "keys": [
+    {
+     "id": "numbers",
+     "label": "123",
+     "role": "page",
+     "style": "function",
+     "weight": 1,
+     "swipes": {}
+    },
+    {
+     "id": "globe",
+     "label": "🌐",
+     "role": "globe",
+     "style": "function",
+     "weight": 1,
+     "swipes": {},
+     "symbol": "globe"
+    },
+    {
+     "id": "language",
+     "label": "ABC",
+     "role": "page",
+     "style": "function",
+     "weight": 1,
+     "swipes": {}
+    },
+    {
+     "id": "space",
+     "label": "",
+     "role": "space",
+     "style": "letter",
+     "weight": 4.8,
+     "swipes": {}
+    },
+    {
+     "id": "laugh",
+     "label": "ㅋㅋㅋ",
+     "role": "character",
+     "style": "function",
+     "weight": 1,
+     "swipes": {}
+    },
+    {
+     "id": "enter",
+     "label": "⏎",
+     "role": "enter",
+     "style": "accent",
+     "weight": 1,
+     "swipes": {},
+     "symbol": "return"
+    }
+   ]
+  }
+ ],
+ "english": [
+  {
+   "weight": 1,
+   "inset": 0,
+   "keys": [
+    {
+     "id": "q",
+     "label": "q",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "1"
+     }
+    },
+    {
+     "id": "w",
+     "label": "w",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "2"
+     }
+    },
+    {
+     "id": "e",
+     "label": "e",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "3"
+     }
+    },
+    {
+     "id": "r",
+     "label": "r",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "4"
+     }
+    },
+    {
+     "id": "t",
+     "label": "t",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "5"
+     }
+    },
+    {
+     "id": "y",
+     "label": "y",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "6"
+     }
+    },
+    {
+     "id": "u",
+     "label": "u",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "7"
+     }
+    },
+    {
+     "id": "i",
+     "label": "i",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "8"
+     }
+    },
+    {
+     "id": "o",
+     "label": "o",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "9"
+     }
+    },
+    {
+     "id": "p",
+     "label": "p",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "0"
+     }
+    }
+   ]
+  },
+  {
+   "weight": 1,
+   "inset": 0.5,
+   "keys": [
+    {
+     "id": "a",
+     "label": "a",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "@"
+     }
+    },
+    {
+     "id": "s",
+     "label": "s",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "#"
+     }
+    },
+    {
+     "id": "d",
+     "label": "d",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "%"
+     }
+    },
+    {
+     "id": "f",
+     "label": "f",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "^"
+     }
+    },
+    {
+     "id": "g",
+     "label": "g",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "*"
+     }
+    },
+    {
+     "id": "h",
+     "label": "h",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "_",
+      "up": "-"
+     }
+    },
+    {
+     "id": "j",
+     "label": "j",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "+",
+      "up": "="
+     }
+    },
+    {
+     "id": "k",
+     "label": "k",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "<",
+      "up": ">"
+     }
+    },
+    {
+     "id": "l",
+     "label": "l",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "❤️"
+     }
+    }
+   ]
+  },
+  {
+   "weight": 1,
+   "inset": 0,
+   "keys": [
+    {
+     "id": "shift",
+     "label": "⇧",
+     "role": "shift",
+     "style": "function",
+     "weight": 1.4,
+     "swipes": {},
+     "symbol": "shift"
+    },
+    {
+     "id": "z",
+     "label": "z",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "(",
+      "up": ")"
+     }
+    },
+    {
+     "id": "x",
+     "label": "x",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "/"
+     }
+    },
+    {
+     "id": "c",
+     "label": "c",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": ";",
+      "up": ":"
+     }
+    },
+    {
+     "id": "v",
+     "label": "v",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "'",
+      "up": "\""
+     }
+    },
+    {
+     "id": "b",
+     "label": "b",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "&",
+      "up": "|"
+     }
+    },
+    {
+     "id": "n",
+     "label": "n",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "!"
+     }
+    },
+    {
+     "id": "m",
+     "label": "m",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "down": "?"
+     }
+    },
+    {
+     "id": "backspace",
+     "label": "⌫",
+     "role": "backspace",
+     "style": "function",
+     "weight": 1.4,
+     "swipes": {},
+     "symbol": "delete.left"
+    }
+   ]
+  },
+  {
+   "weight": 0.8,
+   "inset": 0,
+   "keys": [
+    {
+     "id": "numbers",
+     "label": "123",
+     "role": "page",
+     "style": "function",
+     "weight": 1.25,
+     "swipes": {}
+    },
+    {
+     "id": "globe",
+     "label": "🌐",
+     "role": "globe",
+     "style": "function",
+     "weight": 1,
+     "swipes": {},
+     "symbol": "globe"
+    },
+    {
+     "id": "language",
+     "label": "가",
+     "role": "page",
+     "style": "function",
+     "weight": 1,
+     "swipes": {}
+    },
+    {
+     "id": "space",
+     "label": "",
+     "role": "space",
+     "style": "letter",
+     "weight": 4.6,
+     "swipes": {}
+    },
+    {
+     "id": "period",
+     "label": ".",
+     "role": "character",
+     "style": "function",
+     "weight": 1,
+     "swipes": {
+      "up": "\"",
+      "down": "'",
+      "left": ","
+     }
+    },
+    {
+     "id": "enter",
+     "label": "⏎",
+     "role": "enter",
+     "style": "accent",
+     "weight": 1.25,
+     "swipes": {},
+     "symbol": "return"
+    }
+   ]
+  }
+ ],
+ "numbers": [
+  {
+   "weight": 1,
+   "inset": 0,
+   "keys": [
+    {
+     "id": "n1",
+     "label": "1",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "left": "~",
+      "right": "₩",
+      "down": "^"
+     }
+    },
+    {
+     "id": "n2",
+     "label": "2",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "left": "<",
+      "right": ">",
+      "down": "%"
+     }
+    },
+    {
+     "id": "n3",
+     "label": "3",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "left": "_",
+      "right": "=",
+      "down": "-"
+     }
+    },
+    {
+     "id": "backspace",
+     "label": "⌫",
+     "role": "backspace",
+     "style": "function",
+     "weight": 0.42,
+     "swipes": {},
+     "symbol": "delete.left"
+    }
+   ]
+  },
+  {
+   "weight": 1,
+   "inset": 0,
+   "keys": [
+    {
+     "id": "n4",
+     "label": "4",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "left": "△",
+      "right": "▽",
+      "down": "$"
+     }
+    },
+    {
+     "id": "n5",
+     "label": "5",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "left": "'",
+      "right": "|",
+      "down": "&"
+     }
+    },
+    {
+     "id": "n6",
+     "label": "6",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "left": "♡",
+      "right": "♥",
+      "down": "♨"
+     }
+    },
+    {
+     "id": "?",
+     "label": "?",
+     "role": "character",
+     "style": "function",
+     "weight": 0.42,
+     "swipes": {
+      "up": "!",
+      "down": "*",
+      "left": "+"
+     }
+    }
+   ]
+  },
+  {
+   "weight": 1,
+   "inset": 0,
+   "keys": [
+    {
+     "id": "n7",
+     "label": "7",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "left": "(",
+      "right": ")",
+      "down": "☎︎"
+     }
+    },
+    {
+     "id": "n8",
+     "label": "8",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "left": "{",
+      "right": "}",
+      "down": "♠"
+     }
+    },
+    {
+     "id": "n9",
+     "label": "9",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "left": "[",
+      "right": "]",
+      "down": "★"
+     }
+    },
+    {
+     "id": ".",
+     "label": ".",
+     "role": "character",
+     "style": "function",
+     "weight": 0.42,
+     "swipes": {
+      "up": "\"",
+      "down": "'",
+      "left": ","
+     }
+    }
+   ]
+  },
+  {
+   "weight": 1,
+   "inset": 0,
+   "keys": [
+    {
+     "id": "n@",
+     "label": "@",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "left": "←",
+      "right": "→"
+     }
+    },
+    {
+     "id": "n0",
+     "label": "0",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "left": "☜",
+      "right": "☞",
+      "down": "♦"
+     }
+    },
+    {
+     "id": "n#",
+     "label": "#",
+     "role": "character",
+     "style": "letter",
+     "weight": 1,
+     "swipes": {
+      "left": "♂",
+      "right": "♀"
+     }
+    },
+    {
+     "id": "/",
+     "label": "/",
+     "role": "character",
+     "style": "function",
+     "weight": 0.42,
+     "swipes": {
+      "up": ":",
+      "down": ";",
+      "left": "@"
+     }
+    }
+   ]
+  },
+  {
+   "weight": 0.8,
+   "inset": 0,
+   "keys": [
+    {
+     "id": "letters",
+     "label": "가",
+     "role": "page",
+     "style": "function",
+     "weight": 1,
+     "swipes": {}
+    },
+    {
+     "id": "globe",
+     "label": "🌐",
+     "role": "globe",
+     "style": "function",
+     "weight": 1,
+     "swipes": {},
+     "symbol": "globe"
+    },
+    {
+     "id": "symbols",
+     "label": "기호",
+     "role": "page",
+     "style": "function",
+     "weight": 1,
+     "swipes": {}
+    },
+    {
+     "id": "space",
+     "label": "",
+     "role": "space",
+     "style": "letter",
+     "weight": 4.8,
+     "swipes": {}
+    },
+    {
+     "id": "settings",
+     "label": "설정",
+     "role": "settings",
+     "style": "function",
+     "weight": 1,
+     "swipes": {},
+     "symbol": "gearshape"
+    },
+    {
+     "id": "enter",
+     "label": "⏎",
+     "role": "enter",
+     "style": "accent",
+     "weight": 1,
+     "swipes": {},
+     "symbol": "return"
+    }
+   ]
+  }
+ ]
+}

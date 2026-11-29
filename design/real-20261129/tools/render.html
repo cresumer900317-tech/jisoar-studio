@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>keyboard render</title>
+<style>
+  /* 값의 출처: Keyboard/KeyCell.swift(Palette, 글자 크기, 힌트 자리), KeyboardView.swift(keyGap 3),
+     HangulCore/Geometry.swift(줄·키 너비 비율), KeyboardSettings.swift(높이 기본 258) */
+  html, body { margin: 0; padding: 0; }
+  body { background: #d1d3d9; /* iOS 키보드 배경(UIInputView .keyboard) 근사값: 코드에 색 값이 없음 */
+         font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif; }
+  #kb { position: relative; width: 390px; height: 258px; }
+  .key { position: absolute; border-radius: 6px; box-sizing: border-box; overflow: hidden; }
+  .letter { background: #ffffff; }
+  .function { background: rgb(189,189,189); } /* UIColor(white: 0.74) */
+  .accent { background: #007aff; color: #fff; } /* .systemBlue */
+  .shadow { box-shadow: 0 1px 0 rgba(0,0,0,0.0); }
+  .c { position: absolute; left: 4px; right: 4px; top: 2px; bottom: 2px; display: flex; align-items: center; justify-content: center;
+       color: #000; white-space: nowrap; }
+  .accent .c { color: #fff; }
+  .h { position: absolute; font-size: 11px; line-height: 14px; height: 14px; text-align: center; color: rgba(60,60,67,0.6); white-space: nowrap; }
+  .accent .h { color: #fff; }
+  svg { display: block; }
+</style></head>
+<body><div id="kb"></div>
+<script id="layout" type="application/json">__LAYOUT__</script>
+<script>
+const pages = JSON.parse(document.getElementById('layout').textContent);
+const name = new URLSearchParams(location.search).get('page') || 'hangul';
+const rows = pages[name];
+const W = 390, H = 258, GAP = 3;
+const kb = document.getElementById('kb');
+
+// SF Symbols 는 브라우저에서 쓸 수 없어 비슷한 선 그림으로 대신한다(18pt 기준).
+const ICON = {
+  'delete.left': '<svg width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M7.5 1.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13L1.5 9z"/><path d="M11 6l6 6M17 6l-6 6" stroke-linecap="round"/></svg>',
+  'return': '<svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 1.5v6a2.5 2.5 0 0 1-2.5 2.5H3"/><path d="M7 5.5L2.5 10 7 14.5"/></svg>',
+  'globe': '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="3.8" ry="8.5"/><path d="M1.5 10h17M3 5.5h14M3 14.5h14"/></svg>',
+  'gearshape': '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="10" r="3"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4"/><circle cx="10" cy="10" r="6"/></svg>',
+  'shift': '<svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 1.5L1.8 10H6v6.5h8V10h4.2z"/></svg>',
+};
+
+const totalRowW = rows.reduce((a, r) => a + r.weight, 0);
+let y = 0;
+for (const row of rows) {
+  const rh = H * row.weight / totalRowW;
+  const tw = row.keys.reduce((a, k) => a + k.weight, 0) + row.inset * 2;
+  let x = W * row.inset / tw;
+  for (const k of row.keys) {
+    const w = W * k.weight / tw;
+    const el = document.createElement('div');
+    el.className = 'key ' + k.style;
+    const fx = x + GAP, fy = y + GAP, fw = w - 2 * GAP, fh = rh - 2 * GAP;
+    Object.assign(el.style, { left: fx + 'px', top: fy + 'px', width: fw + 'px', height: fh + 'px' });
+    const c = document.createElement('div'); c.className = 'c';
+    if (k.symbol) { c.innerHTML = ICON[k.symbol] || ''; }
+    else {
+      const len = [...k.label].length;
+      const isLong = len > 1 && k.role !== 'character';
+      const size = k.style === 'letter' ? 22 : ((isLong || len > 2) ? 14 : 18);
+      c.style.fontSize = size + 'px';
+      c.textContent = k.label;
+    }
+    el.appendChild(c);
+    const side = 18;
+    const pos = {
+      up:    { left: fw / 2 - side, top: 1, width: side * 2 },
+      down:  { left: fw / 2 - side, top: fh - 15, width: side * 2 },
+      left:  { left: 2, top: fh / 2 - 7, width: side },
+      right: { left: fw - side - 2, top: fh / 2 - 7, width: side },
+    };
+    for (const [dir, text] of Object.entries(k.swipes || {})) {
+      const h = document.createElement('div'); h.className = 'h'; h.textContent = text;
+      const p = pos[dir];
+      Object.assign(h.style, { left: p.left + 'px', top: p.top + 'px', width: p.width + 'px' });
+      el.appendChild(h);
+    }
+    kb.appendChild(el);
+    // UILabel adjustsFontSizeToFitWidth, minimumScaleFactor 0.5 흉내
+    if (!k.symbol && k.label) {
+      const span = document.createElement('span'); span.textContent = k.label; c.textContent = ''; c.appendChild(span);
+      const base = parseFloat(c.style.fontSize); let f = base;
+      while (span.getBoundingClientRect().width > c.clientWidth && f > base * 0.5) { f -= 0.5; c.style.fontSize = f + 'px'; }
+    }
+    x += w;
+  }
+  y += rh;
+}
+</script></body></html>
