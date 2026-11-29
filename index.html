@@ -120,7 +120,7 @@
 
   <ol class="index" aria-label="지금 만드는 것">
     <li><a href="#conveyor"><span class="no">01</span><span class="nm"><b>컨베이어 모니터링</b><i>가상의 컨베이어 라인을 실시간으로 지켜보는 화면</i></span><span class="st">완성</span></a></li>
-    <li><a href="#plc"><span class="no">02</span><span class="nm"><b>PLC 로직 분석</b><i>래더를 읽어 알람이 켜지는 조건을 따라가는 도구</i></span><span class="st run">준비 중</span></a></li>
+    <li><a href="#plc"><span class="no">02</span><span class="nm"><b>PLC 로직 분석</b><i>래더를 읽어 알람이 켜지는 조건을 따라가는 도구</i></span><span class="st run">시험 중</span></a></li>
     <li><a href="#card"><span class="no">03</span><span class="nm"><b>카드 헌터</b><i>혼자 사냥하는 방치형 카드 RPG</i></span><span class="st run">4주 실험</span></a></li>
     <li><a href="#office"><span class="no">04</span><span class="nm"><b>AI 사무실</b><i>여러 AI가 일을 나눠 맡는 작업실</i></span><span class="st run">방향 바꾸는 중</span></a></li>
     <li><a href="#zet"><span class="no">05</span><span class="nm"><b>제트한글</b><i>손가락을 그어 한글을 쓰는 아이폰 키보드</i></span><span class="st run">시험 중</span></a></li>
@@ -152,10 +152,14 @@
   </div>
 
   <section class="work" id="plc">
-    <div class="work-head"><h2><span>02</span>PLC 로직 분석</h2><span class="st run">준비 중 · 11.29</span></div>
+    <div class="work-head"><h2><span>02</span>PLC 로직 분석</h2><span class="st run">시험 중 · 11.29</span></div>
     <p class="one">래더를 읽어 알람이 켜지는 조건을 따라가는 도구</p>
-    <dl><dt>지금</dt><dd>가상 PLC 프로그램을 직접 짜서, 알람 비트가 어떤 접점 조건에서 켜지는지 거꾸로 따라가 보는 도구를 설계하고 있어요.</dd>
-        <dt>다음</dt><dd>가상 래더로 첫 화면.</dd></dl>
+    <dl><dt>지금</dt><dd>PLC 프로그램을 읽어서, 알람 비트가 어떤 접점 조건에서 켜지는지 입력까지 거꾸로 따라가요. 대시보드에 등록한 알람과 맞대 보고, 프로그램에 없는 알람도 찾아내요. 화면은 직접 짠 가상 래더예요.</dd>
+        <dt>다음</dt><dd>공개된 예제 프로그램으로 읽기 시험 늘리기.</dd></dl>
+    <div class="sheet">
+      <figure><img src="v3/img/plc-trace.jpg" width="1200" height="750" loading="lazy" alt="래더 추적기 화면: 분기 상자 걸림 알람 M901 의 래더 한 줄(타이머, 자기유지, 리셋 버튼)과 입력까지 따라간 조건식"><figcaption>분기 걸림 알람: 타이머·자기유지·리셋까지 따라감</figcaption></figure>
+      <figure><img src="v3/img/plc-missing.jpg" width="1200" height="750" loading="lazy" alt="래더 추적기 화면: 등록한 알람 M905 가 프로그램 안에서 켜는 곳이 없다고 빨간색으로 표시"><figcaption>등록은 했는데 프로그램에 없는 알람</figcaption></figure>
+    </div>
   </section>
 
   <section class="work" id="card">
