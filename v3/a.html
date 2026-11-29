@@ -114,11 +114,12 @@
   <a class="ig" href="https://www.instagram.com/jisoar.studio/">인스타그램 @jisoar.studio</a>
 
   <ol class="index" aria-label="지금 만드는 것">
-    <li><a href="#zet"><span class="no">01</span><span class="nm"><b>제트한글</b><i>손가락을 그어 한글을 쓰는 아이폰 키보드</i></span><span class="st run">시험 중</span></a></li>
-    <li><a href="#card"><span class="no">02</span><span class="nm"><b>카드 헌터</b><i>혼자 사냥하는 방치형 카드 RPG</i></span><span class="st run">4주 실험</span></a></li>
-    <li><a href="#office"><span class="no">03</span><span class="nm"><b>AI 사무실</b><i>여러 AI가 일을 나눠 맡는 작업실</i></span><span class="st run">방향 바꾸는 중</span></a></li>
-    <li><a href="#gosranhi"><span class="no">04</span><span class="nm"><b>고스란히</b><i>아이들이 필요하다고 한 걸 그대로 사서 보내는 작은 후원 모임</i></span><span class="st run">준비 중</span></a></li>
-    <li><a href="#conveyor"><span class="no">05</span><span class="nm"><b>컨베이어 모니터링</b><i>가상의 컨베이어 라인을 실시간으로 지켜보는 화면</i></span><span class="st">완성</span></a></li>
+    <li><a href="#conveyor"><span class="no">01</span><span class="nm"><b>컨베이어 모니터링</b><i>가상의 컨베이어 라인을 실시간으로 지켜보는 화면</i></span><span class="st">완성</span></a></li>
+    <li><a href="#plc"><span class="no">02</span><span class="nm"><b>PLC 로직 분석</b><i>래더를 읽어 알람이 켜지는 조건을 따라가는 도구</i></span><span class="st run">준비 중</span></a></li>
+    <li><a href="#card"><span class="no">03</span><span class="nm"><b>카드 헌터</b><i>혼자 사냥하는 방치형 카드 RPG</i></span><span class="st run">4주 실험</span></a></li>
+    <li><a href="#office"><span class="no">04</span><span class="nm"><b>AI 사무실</b><i>여러 AI가 일을 나눠 맡는 작업실</i></span><span class="st run">방향 바꾸는 중</span></a></li>
+    <li><a href="#zet"><span class="no">05</span><span class="nm"><b>제트한글</b><i>손가락을 그어 한글을 쓰는 아이폰 키보드</i></span><span class="st run">시험 중</span></a></li>
+    <li><a href="#gosranhi"><span class="no">06</span><span class="nm"><b>고스란히</b><i>아이들이 필요하다고 한 걸 그대로 사서 보내는 작은 후원 모임</i></span><span class="st run">준비 중</span></a></li>
   </ol>
 
 </aside>
@@ -128,25 +129,32 @@
     <div class="frame"><img id="winImg" src="img/night-window.jpg" width="960" height="540" alt="밤, 램프 아래 모니터와 옆에 앉은 흰 고양이"></div>
     <p class="cap"><span id="now">퇴근하면 불이 켜지는 작업실</span><button type="button" id="still" hidden>움직임 끄기</button></p>
   </div>
-  <section class="work" id="zet">
-    <div class="work-head"><h2><span>01</span>제트한글</h2><span class="st run">시험 중 · 11.28</span></div>
-    <p class="one">손가락을 그어 한글을 쓰는 아이폰 키보드</p>
-    <dl><dt>지금</dt><dd>쓰던 제스처 자판 업데이트가 끊겨 직접 다시 만드는 중. 시뮬레이터에서 손동작 시험 25개 통과.</dd>
-        <dt>다음</dt><dd>실제 아이폰에서 써 보기. 먼저 써 볼 분은 스레드로 말 걸어 주세요.</dd></dl>
+  <section class="work" id="conveyor">
+    <div class="work-head"><h2><span>01</span>컨베이어 모니터링</h2><span class="st">완성 · 11.29</span></div>
+    <p class="one">가상의 컨베이어 라인을 실시간으로 지켜보는 화면</p>
+    <dl><dt>지금</dt><dd>Node-RED로 투입·이송·분기·배출 4구간을 흉내 내고, ThingsBoard로 상태·전류·알람을 한 화면에 모았어요. 평소엔 전부 회색이고, 문제가 생긴 곳에만 색이 들어와요.</dd>
+        <dt>다음</dt><dd>걸림이 나면 화면이 어떻게 바뀌는지 스레드에 짧게 올릴게요.</dd></dl>
     <div class="sheet">
-      <figure><img src="img/zet-hangul.jpg" width="1170" height="774" loading="lazy" alt="제트한글 한글 자판: 키마다 위아래 좌우로 밀면 나오는 글자가 적힌 3x4 배열"><figcaption>한글 · 코드 기준 화면</figcaption></figure>
-      <figure><img src="img/zet-english.jpg" width="1170" height="774" loading="lazy" alt="제트한글 영문 쿼티 자판"><figcaption>영문</figcaption></figure>
-      <figure><img src="img/zet-numbers.jpg" width="1170" height="774" loading="lazy" alt="제트한글 숫자 자판"><figcaption>숫자 · 실제 폰 캡처는 곧</figcaption></figure>
+      <figure><img src="img/conveyor-overload.jpg" width="1200" height="750" loading="lazy" alt="컨베이어 대시보드: 이송 구간이 주황 테두리로 과부하 정지, 전류 그래프가 경고선을 넘었다가 떨어짐, 알람 표에 전류 높음 뒤 과부하 정지"><figcaption>이송 과부하: 경고가 먼저, 20초 뒤 정지</figcaption></figure>
+      <figure><video src="img/conveyor-jam.mp4" poster="img/conveyor-jam.jpg" width="1200" height="750" controls muted playsinline preload="none" aria-label="분기 걸림부터 복구까지 15초 영상"></video><figcaption>분기 걸림부터 복구까지 · 3배속</figcaption></figure>
+      <figure><img src="img/conveyor-normal.jpg" width="1200" height="750" loading="lazy" alt="같은 대시보드의 평상시 화면, 모든 구간이 회색으로 가동"><figcaption>평상시 · 전부 회색</figcaption></figure>
     </div>
   </section>
 
   <div class="mid">
-    <p><b>다음 기록</b> 실제 아이폰에서 써 본 결과를 스레드에 올려요.</p>
+    <p><b>다음 기록</b> 걸림이 나면 화면이 어떻게 바뀌는지 스레드에 올려요.</p>
     <a class="follow" href="https://www.threads.com/@jisoar.studio">스레드에서 다음 소식 받기 ↗ <small>@jisoar.studio</small></a>
   </div>
 
+  <section class="work" id="plc">
+    <div class="work-head"><h2><span>02</span>PLC 로직 분석</h2><span class="st run">준비 중 · 11.29</span></div>
+    <p class="one">래더를 읽어 알람이 켜지는 조건을 따라가는 도구</p>
+    <dl><dt>지금</dt><dd>가상 PLC 프로그램을 직접 짜서, 알람 비트가 어떤 접점 조건에서 켜지는지 거꾸로 따라가 보는 도구를 설계하고 있어요.</dd>
+        <dt>다음</dt><dd>가상 래더로 첫 화면.</dd></dl>
+  </section>
+
   <section class="work" id="card">
-    <div class="work-head"><h2><span>02</span>카드 헌터</h2><span class="st run">4주 실험 · 11.17</span></div>
+    <div class="work-head"><h2><span>03</span>카드 헌터</h2><span class="st run">4주 실험 · 11.17</span></div>
     <p class="one">혼자 사냥하는 방치형 카드 RPG</p>
     <dl><dt>지금</dt><dd>몬스터마다 카드가 떨어지고, 꽂는 칸에 따라 효과가 달라져요. 그림 입히기 전, 규칙부터 맞추는 중.</dd>
         <dt>다음</dt><dd>몬스터 카드 그림.</dd></dl>
@@ -158,7 +166,7 @@
   </section>
 
   <section class="work" id="office">
-    <div class="work-head"><h2><span>03</span>AI 사무실</h2><span class="st run">방향 바꾸는 중 · 11.29</span></div>
+    <div class="work-head"><h2><span>04</span>AI 사무실</h2><span class="st run">방향 바꾸는 중 · 11.29</span></div>
     <p class="one">여러 AI가 일을 나눠 맡는 작업실</p>
     <dl><dt>지금</dt><dd>AI 팁 카드를 매일 자동으로 올리던 걸 멈추고, 직접 만든 것만 올리기로 바꿨어요.</dd>
         <dt>다음</dt><dd>바뀐 방식으로 첫 게시물.</dd></dl>
@@ -168,8 +176,20 @@
     </div>
   </section>
 
+  <section class="work" id="zet">
+    <div class="work-head"><h2><span>05</span>제트한글</h2><span class="st run">시험 중 · 11.28</span></div>
+    <p class="one">손가락을 그어 한글을 쓰는 아이폰 키보드</p>
+    <dl><dt>지금</dt><dd>쓰던 제스처 자판 업데이트가 끊겨 직접 다시 만드는 중. 시뮬레이터에서 손동작 시험 25개 통과.</dd>
+        <dt>다음</dt><dd>실제 아이폰에서 써 보기. 먼저 써 볼 분은 스레드로 말 걸어 주세요.</dd></dl>
+    <div class="sheet">
+      <figure><img src="img/zet-hangul.jpg" width="1170" height="774" loading="lazy" alt="제트한글 한글 자판: 키마다 위아래 좌우로 밀면 나오는 글자가 적힌 3x4 배열"><figcaption>한글 · 코드 기준 화면</figcaption></figure>
+      <figure><img src="img/zet-english.jpg" width="1170" height="774" loading="lazy" alt="제트한글 영문 쿼티 자판"><figcaption>영문</figcaption></figure>
+      <figure><img src="img/zet-numbers.jpg" width="1170" height="774" loading="lazy" alt="제트한글 숫자 자판"><figcaption>숫자 · 실제 폰 캡처는 곧</figcaption></figure>
+    </div>
+  </section>
+
   <section class="work" id="gosranhi">
-    <div class="work-head"><h2><span>04</span>고스란히</h2><span class="st run">준비 중 · 2027.01</span></div>
+    <div class="work-head"><h2><span>06</span>고스란히</h2><span class="st run">준비 중 · 2027.01</span></div>
     <p class="one">아이들이 필요하다고 한 걸 그대로 사서 보내는 작은 후원 모임</p>
     <dl><dt>지금</dt><dd>창립 회원 모집. 한 달 만 원씩 모아 직접 사서 보내고 영수증까지 공개.</dd>
         <dt>다음</dt><dd>2027년 1월 첫 전달.</dd></dl>
@@ -177,18 +197,6 @@
       <figure><img src="img/gosranhi-site.jpg" width="900" height="1125" loading="lazy" alt="고스란히 사이트 첫 화면"><figcaption>gosranhi.com</figcaption></figure>
     </div>
     <a class="go" href="https://gosranhi.com/">고스란히 보러 가기 →</a>
-  </section>
-
-  <section class="work" id="conveyor">
-    <div class="work-head"><h2><span>05</span>컨베이어 모니터링</h2><span class="st">완성 · 11.29</span></div>
-    <p class="one">가상의 컨베이어 라인을 실시간으로 지켜보는 화면</p>
-    <dl><dt>지금</dt><dd>Node-RED로 투입·이송·분기·배출 4구간을 흉내 내고, ThingsBoard로 상태·전류·알람을 한 화면에 모았어요. 평소엔 전부 회색이고, 문제가 생긴 곳에만 색이 들어와요.</dd>
-        <dt>다음</dt><dd>걸림이 나면 화면이 어떻게 바뀌는지 스레드에 짧게 올릴게요.</dd></dl>
-    <div class="sheet">
-      <figure><img src="img/conveyor-overload.jpg" width="1200" height="750" loading="lazy" alt="컨베이어 대시보드: 이송 구간이 주황 테두리로 과부하 정지, 전류 그래프가 경고선을 넘었다가 떨어짐, 알람 표에 전류 높음 뒤 과부하 정지"><figcaption>이송 과부하: 경고가 먼저, 20초 뒤 정지</figcaption></figure>
-      <figure><video src="img/conveyor-jam.mp4" poster="img/conveyor-jam.jpg" width="1200" height="750" controls muted playsinline preload="none" aria-label="분기 걸림부터 복구까지 15초 영상"></video><figcaption>분기 걸림부터 복구까지 · 3배속</figcaption></figure>
-      <figure><img src="img/conveyor-normal.jpg" width="1200" height="750" loading="lazy" alt="같은 대시보드의 평상시 화면, 모든 구간이 회색으로 가동"><figcaption>평상시 · 전부 회색</figcaption></figure>
-    </div>
   </section>
 
   <section class="log">
