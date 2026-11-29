@@ -69,7 +69,7 @@
   /* 밀착지: 높이 고정, 너비는 원본 비율대로 */
   .sheet { display:flex; gap:12px; margin-top:16px; overflow-x:auto; padding-bottom:6px; scroll-snap-type:x mandatory }
   .sheet figure { flex:none; scroll-snap-align:start; background:var(--mat); padding:10px }
-  .sheet img { display:block; height:200px; width:auto; border:1px solid var(--line) }
+  .sheet img, .sheet video { display:block; height:200px; width:auto; border:1px solid var(--line); background:#1a1816 }
   .sheet figcaption { margin-top:6px; font-size:12px; color:var(--sub); max-width:100% }
 
   .log { padding:48px var(--pad) 0 }
@@ -99,7 +99,7 @@
     .sheet { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); align-items:start; overflow:visible; padding-bottom:0 }
     .sheet figure:first-child { grid-row:span 2 }
     .sheet figure:only-child { grid-row:auto; max-width:360px }
-    .sheet img { width:100%; height:auto }
+    .sheet img, .sheet video { width:100%; height:auto }
     footer { padding-left:48px }
   }
   /* 좁은 PC(1024~1279): 왼쪽 열을 넓혀 제목·버튼 줄바꿈 막기 */
@@ -123,6 +123,7 @@
     <li><a href="#card"><span class="no">02</span><span class="nm"><b>카드 헌터</b><i>혼자 사냥하는 방치형 카드 RPG</i></span><span class="st run">4주 실험</span></a></li>
     <li><a href="#office"><span class="no">03</span><span class="nm"><b>AI 사무실</b><i>여러 AI가 일을 나눠 맡는 작업실</i></span><span class="st run">방향 바꾸는 중</span></a></li>
     <li><a href="#gosranhi"><span class="no">04</span><span class="nm"><b>고스란히</b><i>아이들이 필요하다고 한 걸 그대로 사서 보내는 작은 후원 모임</i></span><span class="st run">준비 중</span></a></li>
+    <li><a href="#conveyor"><span class="no">05</span><span class="nm"><b>컨베이어 모니터링</b><i>가상의 컨베이어 라인을 실시간으로 지켜보는 화면</i></span><span class="st">완성</span></a></li>
   </ol>
 
 </aside>
@@ -183,9 +184,22 @@
     <a class="go" href="https://gosranhi.com/">고스란히 보러 가기 →</a>
   </section>
 
+  <section class="work" id="conveyor">
+    <div class="work-head"><h2><span>05</span>컨베이어 모니터링</h2><span class="st">완성 · 11.29</span></div>
+    <p class="one">가상의 컨베이어 라인을 실시간으로 지켜보는 화면</p>
+    <dl><dt>지금</dt><dd>Node-RED로 투입·이송·분기·배출 4구간을 흉내 내고, ThingsBoard로 상태·전류·알람을 한 화면에 모았어요. 평소엔 전부 회색이고, 문제가 생긴 곳에만 색이 들어와요.</dd>
+        <dt>다음</dt><dd>걸림이 나면 화면이 어떻게 바뀌는지 스레드에 짧게 올릴게요.</dd></dl>
+    <div class="sheet">
+      <figure><img src="v3/img/conveyor-overload.jpg" width="1200" height="750" loading="lazy" alt="컨베이어 대시보드: 이송 구간이 주황 테두리로 과부하 정지, 전류 그래프가 경고선을 넘었다가 떨어짐, 알람 표에 전류 높음 뒤 과부하 정지"><figcaption>이송 과부하: 경고가 먼저, 20초 뒤 정지</figcaption></figure>
+      <figure><video src="v3/img/conveyor-jam.mp4" poster="v3/img/conveyor-jam.jpg" width="1200" height="750" controls muted playsinline preload="none" aria-label="분기 걸림부터 복구까지 15초 영상"></video><figcaption>분기 걸림부터 복구까지 · 3배속</figcaption></figure>
+      <figure><img src="v3/img/conveyor-normal.jpg" width="1200" height="750" loading="lazy" alt="같은 대시보드의 평상시 화면, 모든 구간이 회색으로 가동"><figcaption>평상시 · 전부 회색</figcaption></figure>
+    </div>
+  </section>
+
   <section class="log">
     <h2>최근 기록</h2>
     <ul>
+      <li><time datetime="2026-11-29">11.29</time><span>컨베이어 모니터링 완성. 걸림과 과부하 장면까지 찍었어요.</span></li>
       <li><time datetime="2026-11-29">11.29</time><span>인스타 방향을 바꿨어요. 남의 도구 팁 말고, 제가 직접 만든 것만 올립니다.</span></li>
       <li><time datetime="2026-11-28">11.28</time><span>스레드 시작. 프로필을 로고에서 제 얼굴로 바꿨어요.</span></li>
       <li><time datetime="2026-11-28">11.28</time><span>제트한글 손동작 시험 25개 통과. 실제 폰에선 아직이에요.</span></li>
