@@ -22,7 +22,7 @@
   function sync() {
     if (now) now.textContent = korea();
     if (btn) btn.hidden = motion.matches || !!(conn && conn.saveData);
-    if (!canMove()) { if (clip) clip.pause(); return; }
+    if (!canMove()) { if (clip) { clip.pause(); clip.hidden = true; } return; }
     if (!clip) {
       clip = document.createElement('video');
       clip.muted = clip.defaultMuted = clip.loop = clip.playsInline = true;
@@ -32,6 +32,7 @@
       clip.src = 'img/night-window.mp4';
       img.after(clip);
     }
+    clip.hidden = false;
     var p = clip.play(); if (p && p.catch) p.catch(function () {});
   }
   if (btn) {

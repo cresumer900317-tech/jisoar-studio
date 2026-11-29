@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>지소어 작업실 — 시안 A</title>
+<meta name="robots" content="noindex">
+<title>지소어 작업실</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   /* 시안 A (Gemini 컨셉: 낮의 색인, 밤의 책상) — PC는 왼쪽 고정 + 오른쪽 밀착지 */
@@ -26,14 +27,19 @@
   .index { margin-top:26px; border-top:1px solid var(--ink) }
   .index a { display:grid; grid-template-columns:2.2em 1fr auto; gap:8px; align-items:baseline; padding:11px 0; border-bottom:1px solid var(--line); text-decoration:none }
   .index .no { font-size:13px; color:var(--sub); font-variant-numeric:tabular-nums }
+  .index .nm { display:flex; flex-direction:column }
   .index b { font-weight:700 }
+  .index i { font-style:normal; font-size:13.5px; line-height:1.45; color:var(--sub); margin-top:1px }
   .index .st { font-size:13px; color:var(--sub); }
   .index .st.run { color:var(--blue) }
 
-  .window { margin-top:22px }
+  /* 밤 창문: 폰은 화면 끝까지 꽉, PC는 오른쪽 맨 위에 크게 */
+  .window { margin-top:28px }
   .window .frame { position:relative; aspect-ratio:16/9; background:#1a1816; overflow:hidden }
+  .window .cap { padding:0 var(--pad) }
   .window img, .window video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block }
   .window video { pointer-events:none }
+  .window video[hidden] { display:none }
   .window .cap { display:flex; justify-content:space-between; margin-top:8px; font-size:13px; color:var(--sub) }
   .window button { border:0; background:none; padding:0; font:inherit; color:var(--sub); text-decoration:underline; cursor:pointer }
 
@@ -48,6 +54,12 @@
   .work dt { font-weight:700; color:var(--ink) }
   .work dd { margin:0 }
   .work .go { display:inline-block; margin-top:10px; font-size:14px; font-weight:700; color:var(--blue) }
+
+  /* 첫 작품 뒤 두 번째 팔로우 */
+  .mid { margin:36px var(--pad) 0; padding:18px 0 0; border-top:1px solid var(--line) }
+  .mid p { font-size:15px; color:var(--sub) }
+  .mid p b { color:var(--ink); margin-right:6px }
+  .mid .follow { margin-top:12px; max-width:440px }
 
   /* 밀착지: 높이 고정, 너비는 원본 비율대로 */
   .sheet { display:flex; gap:12px; margin-top:16px; overflow-x:auto; padding-bottom:6px; scroll-snap-type:x mandatory }
@@ -73,11 +85,23 @@
     body { display:grid; grid-template-columns:38% 62% }
     .side { position:sticky; top:0; height:100vh; overflow:auto; padding:48px 40px 40px 56px; border-right:1px solid var(--line) }
     h1 { font-size:38px }
-    .main { padding:24px 56px 0 0 }
+    .main { padding:48px 56px 0 0 }
+    .window { margin:0 0 0 48px }
+    .window .cap { padding:0 }
+    .mid { margin:40px 0 0 48px }
     .work, .log, .cats, .end { padding-left:48px; padding-right:0 }
-    .sheet { overflow:visible; flex-wrap:wrap }
-    .sheet img { height:300px }
+    /* PC 밀착지: 대표 그림 크게 + 나머지 오른쪽에 작게 */
+    .sheet { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); align-items:start; overflow:visible; padding-bottom:0 }
+    .sheet figure:first-child { grid-row:span 2 }
+    .sheet figure:only-child { grid-row:auto; max-width:360px }
+    .sheet img { width:100%; height:auto }
     footer { padding-left:48px }
+  }
+  /* 좁은 PC(1024~1279): 왼쪽 열을 넓혀 제목·버튼 줄바꿈 막기 */
+  @media (min-width:1024px) and (max-width:1279px) {
+    body { grid-template-columns:42% 58% }
+    .side { padding:40px 32px 32px 40px }
+    h1 { font-size:32px }
   }
 </style>
 </head>
@@ -90,20 +114,20 @@
   <a class="ig" href="https://www.instagram.com/jisoar.studio/">인스타그램 @jisoar.studio</a>
 
   <ol class="index" aria-label="지금 만드는 것">
-    <li><a href="#zet"><span class="no">01</span><b>제트한글</b><span class="st run">시험 중</span></a></li>
-    <li><a href="#card"><span class="no">02</span><b>카드 헌터</b><span class="st run">4주 실험</span></a></li>
-    <li><a href="#office"><span class="no">03</span><b>AI 사무실</b><span class="st run">방향 바꾸는 중</span></a></li>
-    <li><a href="#signal"><span class="no">04</span><b>시험장 신호 탐지기</b><span class="st">멈춤</span></a></li>
-    <li><a href="#gosranhi"><span class="no">05</span><b>고스란히</b><span class="st run">준비 중</span></a></li>
+    <li><a href="#zet"><span class="no">01</span><span class="nm"><b>제트한글</b><i>손가락을 그어 한글을 쓰는 아이폰 키보드</i></span><span class="st run">시험 중</span></a></li>
+    <li><a href="#card"><span class="no">02</span><span class="nm"><b>카드 헌터</b><i>혼자 사냥하는 방치형 카드 RPG</i></span><span class="st run">4주 실험</span></a></li>
+    <li><a href="#office"><span class="no">03</span><span class="nm"><b>AI 사무실</b><i>여러 AI가 일을 나눠 맡는 작업실</i></span><span class="st run">방향 바꾸는 중</span></a></li>
+    <li><a href="#signal"><span class="no">04</span><span class="nm"><b>시험장 신호 탐지기</b><i>AI 안경 같은 기기의 신호를 듣기만 해서 찾는 실험</i></span><span class="st">멈춤</span></a></li>
+    <li><a href="#gosranhi"><span class="no">05</span><span class="nm"><b>고스란히</b><i>아이들이 필요하다고 한 걸 그대로 사서 보내는 작은 후원 모임</i></span><span class="st run">준비 중</span></a></li>
   </ol>
 
+</aside>
+
+<main class="main">
   <div class="window">
     <div class="frame"><img id="winImg" src="img/night-window.jpg" width="960" height="540" alt="밤, 램프 아래 모니터와 옆에 앉은 흰 고양이"></div>
     <p class="cap"><span id="now">퇴근하면 불이 켜지는 작업실</span><button type="button" id="still" hidden>움직임 끄기</button></p>
   </div>
-</aside>
-
-<main class="main">
   <section class="work" id="zet">
     <div class="work-head"><h2><span>01</span>제트한글</h2><span class="st run">시험 중 · 11.28</span></div>
     <p class="one">손가락을 그어 한글을 쓰는 아이폰 키보드</p>
@@ -115,6 +139,11 @@
       <figure><img src="img/zet-numbers.jpg" width="1170" height="774" loading="lazy" alt="제트한글 숫자 자판"><figcaption>숫자 · 실제 폰 캡처는 곧</figcaption></figure>
     </div>
   </section>
+
+  <div class="mid">
+    <p><b>다음 기록</b> 실제 아이폰에서 써 본 결과를 스레드에 올려요.</p>
+    <a class="follow" href="https://www.threads.com/@jisoar.studio">스레드에서 다음 소식 받기 ↗ <small>@jisoar.studio</small></a>
+  </div>
 
   <section class="work" id="card">
     <div class="work-head"><h2><span>02</span>카드 헌터</h2><span class="st run">4주 실험 · 11.17</span></div>
