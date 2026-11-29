@@ -29,7 +29,7 @@
       clip.setAttribute('aria-hidden', 'true');
       clip.poster = img.src;
       clip.addEventListener('error', function () { clip.remove(); clip = null; }, { once: true });
-      clip.src = 'img/night-window.mp4';
+      clip.src = img.src.replace(/\.jpg(\?.*)?$/, '.mp4');
       img.after(clip);
     }
     clip.hidden = false;
