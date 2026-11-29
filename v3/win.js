@@ -14,7 +14,6 @@
     var k = new Date(Date.now() + 9 * 3600000);
     var h = k.getUTCHours(), d = k.getUTCDay();
     var hh = String(h).padStart(2, '0') + ':' + String(k.getUTCMinutes()).padStart(2, '0');
-    if (d >= 1 && d <= 5 && h >= 9 && h < 18) return '지금 한국 ' + hh + ' · 본업 중이에요';
     if (h >= 2 && h < 7) return '지금 한국 ' + hh + ' · 작업실 불 꺼짐';
     return '지금 한국 ' + hh + ' · 작업실 불 켜짐';
   }

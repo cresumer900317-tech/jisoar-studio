@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>지소어 작업실</title>
-<meta name="description" content="낮엔 물류·공장 자동화, 밤엔 AI랑 직접 만듭니다. 만드는 과정은 전부 스레드에 올려요.">
+<meta name="description" content="공장 모니터링부터 게임까지, AI로 직접 만듭니다. 만든 것과 만드는 과정을 여기와 스레드에 올려요.">
 <meta property="og:title" content="지소어 작업실">
-<meta property="og:description" content="낮엔 물류·공장 자동화, 밤엔 AI랑 직접 만듭니다. 만드는 과정은 전부 스레드에 올려요.">
+<meta property="og:description" content="공장 모니터링부터 게임까지, AI로 직접 만듭니다. 만든 것과 만드는 과정을 여기와 스레드에 올려요.">
 <meta property="og:url" content="https://studio.jisoar.com/">
 <meta property="og:image" content="https://studio.jisoar.com/assets/og.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -28,6 +28,7 @@
   .follow { display:flex; justify-content:space-between; align-items:center; margin-top:20px; padding:15px 18px; background:var(--blue); color:#fff; text-decoration:none; font-weight:800; font-size:16px; border-radius:2px }
   .follow small { font-weight:500; opacity:.85; font-size:13px }
   .ig { display:inline-block; margin-top:10px; font-size:14px; color:var(--sub) }
+  .ask { display:inline-block; margin:10px 0 0 16px; font-size:14px; font-weight:700; color:var(--blue) }
 
   .index { margin-top:26px; border-top:1px solid var(--ink) }
   .index a { display:grid; grid-template-columns:2.2em 1fr auto; gap:8px; align-items:baseline; padding:11px 0; border-bottom:1px solid var(--line); text-decoration:none }
@@ -84,6 +85,9 @@
   .end p { font-size:22px; font-weight:800; letter-spacing:-.03em }
   footer { padding:40px var(--pad) 32px; font-size:13px; color:var(--sub) }
 
+  /* 좁은 폰(360px 안팎): 제목 첫 줄이 한 줄에 들어가게 */
+  @media (max-width:379px) { h1 { font-size:27px } }
+
   /* PC: 왼쪽 38% 고정 / 오른쪽 62% 스크롤 */
   @media (min-width:1024px) {
     :root { --pad:48px }
@@ -113,10 +117,11 @@
 <body>
 <aside class="side">
   <p class="brand">지소어 작업실</p>
-  <h1>낮엔 물류·공장 자동화,<br>밤엔 AI랑 직접 만듭니다.</h1>
-  <p class="lead">만드는 과정은 전부 스레드에 올려요. 잘 된 것도, 망한 것도.</p>
+  <h1>공장 모니터링부터 게임까지,<br>AI로 직접 만듭니다.</h1>
+  <p class="lead">만든 것과 과정을 여기와 스레드에 올려요.<br>비슷한 게 필요하면 맡겨 주세요.</p>
   <a class="follow" href="https://www.threads.com/@jisoar.studio">스레드에서 다음 소식 받기 ↗ <small>@jisoar.studio</small></a>
   <a class="ig" href="https://www.instagram.com/jisoar.studio/">인스타그램 @jisoar.studio</a>
+  <a class="ask" href="https://jisoar.com/">일 맡기기 · jisoar.com</a>
 
   <ol class="index" aria-label="지금 만드는 것">
     <li><a href="#conveyor"><span class="no">01</span><span class="nm"><b>컨베이어 모니터링</b><i>가상의 컨베이어 라인을 실시간으로 지켜보는 화면</i></span><span class="st">완성</span></a></li>
@@ -133,7 +138,7 @@
 <main class="main">
   <div class="window">
     <div class="frame"><img id="winImg" src="v3/img/night-window.jpg" width="960" height="540" alt="밤, 램프 아래 모니터와 옆에 앉은 흰 고양이"></div>
-    <p class="cap"><span id="now">퇴근하면 불이 켜지는 작업실</span><button type="button" id="still" hidden>움직임 끄기</button></p>
+    <p class="cap"><span id="now">지소어 작업실 책상</span><button type="button" id="still" hidden>움직임 끄기</button></p>
   </div>
   <section class="work" id="conveyor">
     <div class="work-head"><h2><span>01</span>컨베이어 모니터링</h2><span class="st">완성 · 11.29</span></div>
