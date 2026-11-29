@@ -1,296 +1,318 @@
 <!doctype html>
-<html lang="ko" data-time="day">
+<html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>지소어 작업실</title>
-<meta name="description" content="낮엔 공장 자동화 엔지니어, 밤엔 AI로 이것저것 만드는 지소어의 작업실. 지금 라인에 올라간 것과 출고 기록을 적습니다.">
-<meta property="og:title" content="지소어 작업실">
-<meta property="og:description" content="낮엔 공장을 돌리고, 밤엔 AI로 만듭니다.">
-<meta property="og:url" content="https://studio.jisoar.com/">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap">
-<style>
-:root{
-  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --cond:"Barlow Condensed","Pretendard Variable",sans-serif;
-  --run:#1f9d55; --wait:#e9a23b; --stop:#d64541;
-  --safety:#ffc21a;
-}
-html[data-time="day"]{
-  --bg:#eef0f3; --panel:#ffffff; --ink:#15181d; --mut:#5d6573; --line:#d9dde4;
-  --belt:#2b2f36; --belt2:#363b44; --rail:#c3c9d2; --tote:#ffffff; --toteRim:#dfe4ea; --lampOff:#cfd5de; --link:#2f5fe0;
-}
-html[data-time="night"]{
-  --bg:#121314; --panel:#1b1c1e; --ink:#f1efe9; --mut:#a3a19a; --line:#2c2d30;
-  --belt:#08090a; --belt2:#151618; --rail:#4a4d52; --tote:#24262a; --toteRim:#3a3d42; --lampOff:#3a3c40; --link:#f2b544;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{text-wrap:pretty;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;word-break:keep-all;transition:background .5s ease,color .5s ease}
-a{color:inherit}
-.wrap{max-width:720px;margin:0 auto;padding-left:24px;padding-right:24px}
-:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:6px}
-
-/* 머리 */
-header{padding-top:24px}
-header .wrap{display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:15px}
-.logo svg{height:20px;width:auto;display:block}
-.shift{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--panel)}
-.shift button{font:600 13px var(--sans);color:var(--mut);background:none;border:0;padding:6px 12px;border-radius:999px;cursor:pointer}
-.shift button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-
-/* 첫 화면 */
-.hero{padding-top:40px;padding-bottom:32px}
-.hero h1{font-size:clamp(36px,9vw,60px);line-height:1.16;font-weight:800;letter-spacing:-.03em}
-.hero h1 .l{display:block;transition:color .5s ease}
-html[data-time="day"] .hero h1 .l2{color:var(--mut)}
-html[data-time="night"] .hero h1 .l1{color:var(--mut)}
-.hero p{margin-top:20px;font-size:17px;color:var(--mut);max-width:31em}
-.now{margin-top:26px;display:inline-flex;align-items:center;gap:12px;font-size:15px}
-.now b{font-weight:700}
-.now small{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
-.links{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
-.btn.solid{background:var(--ink);color:var(--bg)}
-.btn.ghost{border-color:transparent;padding-left:6px;padding-right:6px;color:var(--mut)}
-.ask{margin-top:12px;font-size:14px;color:var(--mut)}
-.btn svg{width:17px;height:17px}
-
-/* 경광등 */
-.lamp{flex:none;display:inline-flex;flex-direction:column;align-items:center;gap:3px}
-.lamp i{display:block;width:11px;height:11px;border-radius:50%;background:var(--lampOff)}
-.lamp::after{content:"";display:block;width:2px;height:7px;background:var(--lampOff)}
-.lamp[data-s="stop"] i:nth-child(1){background:var(--stop);box-shadow:0 0 12px rgba(214,69,65,.6)}
-.lamp[data-s="wait"] i:nth-child(2){background:var(--wait);box-shadow:0 0 12px rgba(233,162,59,.6)}
-.lamp[data-s="run"] i:nth-child(3){background:var(--run);box-shadow:0 0 12px rgba(31,157,85,.6)}
-
-/* 컨베이어 */
-.line{margin-top:8px;padding:0 0 48px}
-.line-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
-.line-head h2{font-size:15px;font-weight:700}
-.line-head span{font:600 15px var(--cond);letter-spacing:.04em;color:var(--mut);font-variant-numeric:tabular-nums}
-.conveyor{position:relative;height:200px;overflow:hidden}
-.belt{position:absolute;left:0;right:0;top:26px;height:148px;background:
-  repeating-linear-gradient(90deg,var(--belt) 0 34px,var(--belt2) 34px 36px);
-  box-shadow:inset 0 10px 14px rgba(0,0,0,.25),inset 0 -10px 14px rgba(0,0,0,.25)}
-.rail{position:absolute;left:0;right:0;height:10px;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(0,0,0,.12)),var(--rail)}
-.rail.top{top:16px}.rail.bot{top:174px}
-.rail.top::after,.rail.bot::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--safety)}
-.rail.top::after{bottom:-2px}.rail.bot::after{top:-2px}
-.track{position:absolute;top:44px;left:0;display:flex;gap:44px;padding-left:44px;width:max-content}
-.tote{position:relative;flex:none;width:188px;height:112px;border-radius:8px;background:var(--tote);border:3px solid var(--toteRim);box-shadow:0 10px 18px rgba(0,0,0,.28);padding:12px 18px 10px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between}
-.tote::before,.tote::after{content:"";position:absolute;top:50%;width:5px;height:30px;margin-top:-15px;border-radius:3px;background:var(--toteRim)}
-.tote::before{left:5px}.tote::after{right:5px}
-.tote .tag{display:flex;align-items:center;justify-content:space-between;font:700 14px var(--cond);letter-spacing:.06em;color:var(--mut)}
-.tote b{display:block;font-size:18px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
-.tote small{display:block;font-size:13px;color:var(--mut);line-height:1.4;margin-top:2px}
-.tote .dot{width:9px;height:9px;border-radius:50%}
-.tote:hover{border-color:var(--safety)}
-@media (prefers-reduced-motion:no-preference){
-  .run .belt{animation:belt 1.2s linear infinite}
-  .run .track{animation:move var(--dur,48s) linear infinite}
-  .conveyor:hover .belt,.conveyor:hover .track,.conveyor:focus-within .belt,.conveyor:focus-within .track{animation-play-state:paused}
-}
-@keyframes belt{to{background-position:36px 0}}
-@keyframes move{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){ .conveyor{overflow-x:auto} }
-
-/* 구역 */
-section{padding:48px 0;border-top:1px solid var(--line)}
-section h2{font-size:24px;font-weight:800;letter-spacing:-.02em}
-.sub{margin-top:6px;color:var(--mut);font-size:15px}
-
-/* 라인 현황 */
-.works{margin-top:20px;list-style:none;display:grid;gap:4px}
-.work{padding:20px 0 20px 16px;border-left:3px solid var(--line);scroll-margin-top:24px}
-.work[data-s="run"]{border-left-color:var(--run)}.work[data-s="wait"]{border-left-color:var(--wait)}
-.work h3{font-size:19px;font-weight:800;line-height:1.3;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.work h3 em{font:600 14px var(--cond);letter-spacing:.06em;color:var(--mut);font-style:normal}
-.work p{margin-top:6px;font-size:15px;color:var(--mut)}
-.work .st{margin-top:12px;font-size:13px;font-weight:700}
-.work .st[data-s="run"]{color:var(--run)} .work .st[data-s="wait"]{color:#c98a26}
-.work:target{background:linear-gradient(90deg,rgba(255,194,26,.16),transparent 70%)}
-
-/* 출고 기록 */
-.log{margin-top:24px;list-style:none;display:grid;gap:12px}
-.label{display:block;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px 16px 24px;position:relative}
-.label::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--safety);border-radius:6px 0 0 6px}
-.label .no{font:700 15px var(--cond);letter-spacing:.08em;color:var(--mut)}
-.label p{margin-top:4px;font-size:15px}
-.label b{font-weight:800}
-
-.more{display:inline-block;margin-top:16px;font-size:15px;font-weight:700;color:var(--link);text-decoration:none}
-.more:hover{text-decoration:underline}
-
-/* 출입증 */
-.pass{margin-top:28px;display:flex;gap:18px;align-items:center;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;position:relative}
-.pass::before{content:"";position:absolute;top:-8px;left:50%;width:44px;height:14px;margin-left:-22px;border-radius:7px;background:var(--bg);border:1px solid var(--line)}
-.face{flex:none;width:112px;height:110px;border-radius:10px;object-fit:cover;display:block}
-.pass dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
-.pass dt{color:var(--mut)}
-.pass dd{font-weight:700}
-.pass .t{font:700 14px var(--cond);letter-spacing:.08em;color:var(--mut);margin-bottom:6px}
-
-footer{padding:40px 0 60px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-footer a{font-weight:700;color:var(--ink)}
-@media (min-width:760px){ .hero{padding-top:96px} }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>지소어 작업실</title>
+  <meta name="description" content="낮엔 공장 자동화 엔지니어, 퇴근하면 AI랑 만들어요. 만드는 과정을 전부 스레드에 올려요.">
+  <meta property="og:title" content="지소어 작업실">
+  <meta property="og:description" content="낮엔 공장 자동화 엔지니어, 퇴근하면 AI랑 만들어요. 만드는 과정을 전부 스레드에 올려요.">
+  <meta property="og:url" content="https://studio.jisoar.com/">
+  <meta property="og:image" content="https://studio.jisoar.com/assets/og.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/hero-night.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root { color-scheme: dark; --bg:#0e0d0c; --ink:#f3efe8; --sub:#d9d3c9; --muted:#9d968b; --line:#2a2724; --amber:#ffb547; --pad:24px }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "Pretendard Variable",sans-serif; word-break:keep-all; overflow-wrap:break-word }
+    main, footer { max-width:480px; margin-inline:auto }
+    h1,h2,p,figure,ul { margin:0 }
+    a { color:inherit; text-underline-offset:4px }
+    :focus-visible { outline:2px solid var(--amber); outline-offset:3px }
+    img { display:block; width:100%; height:auto }
+    .hero { position:relative; isolation:isolate; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; justify-content:space-between; gap:32px; padding:22px var(--pad) 20px }
+    .hero-media,.hero::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 60%; z-index:-2 }
+    .hero::after { content:""; z-index:-1; background:linear-gradient(to bottom, rgba(14,13,12,.6), rgba(14,13,12,0) 34%, rgba(14,13,12,0) 60%, rgba(14,13,12,.32) 74%, rgba(14,13,12,.8) 100%) }
+    h1 { text-shadow:0 1px 6px rgba(0,0,0,.45) }
+    .brand,.section-title { font-size:14px; font-weight:700; letter-spacing:-.01em }
+    h1,.closing h2 { font-size:clamp(34px,10.26vw,40px); font-weight:800; letter-spacing:-.035em; line-height:1.14 }
+    h1 { margin-top:28px }
+    video.hero-media { pointer-events:none }
+    .links { display:flex; justify-content:space-between; align-items:center; gap:12px }
+    .still { min-height:44px; padding:0; border:0; background:none; color:var(--muted); font:inherit; font-size:13px; text-decoration:underline; text-underline-offset:4px; cursor:pointer }
+    .intro { margin-top:12px; max-width:19em; font-size:15px; line-height:1.55; color:var(--sub) }
+    .now,.status,.instagram,figcaption { font-size:14px }
+    .now { color:var(--sub); font-variant-numeric:tabular-nums }
+    .on,.action { color:var(--amber) }
+    .cta { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:56px; margin-top:14px; padding:12px clamp(12px,5vw,20px); border-radius:2px; background:#e8e2d8; color:var(--bg); font-size:17px; font-weight:800; text-decoration:none }
+    .cta small { font-size:14px; font-weight:600; color:#5b554c; white-space:nowrap }
+    .instagram,.action { display:inline-flex; min-height:44px; align-items:center }
+    .instagram { color:var(--sub) }
+    .desk,.journal,.cats,.closing { margin-top:88px }
+    .section-intro,.caption,.expanded,.journal,.closing,figcaption,footer { padding-inline:var(--pad) }
+    .section-intro { margin-bottom:26px }
+    .section-intro p { color:var(--sub); margin-top:6px }
+    details + details { margin-top:56px }
+    summary { cursor:pointer; list-style:none }
+    summary::-webkit-details-marker { display:none }
+    summary:focus-visible { outline-offset:-2px }
+    .photo { aspect-ratio:4/5; object-fit:cover }
+    /* 사진 위에 붙는 짧은 루프 영상 */
+    .shot { position:relative; display:block }
+    .shot video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .4s; pointer-events:none }
+    .shot video.live { opacity:1 }
+    /* 리듬 깨기: 카드 헌터는 가로 띠, 멈춘 실험은 작고 식은 정사각형 */
+    .wide .photo { aspect-ratio:16/9 }
+    .small .shot { width:68%; margin-inline:auto }
+    .small .photo { aspect-ratio:1/1; filter:saturate(.3) }
+    .small .caption { text-align:center }
+    .small .title { justify-content:center }
+    .caption,.title,.description,.status { display:block }
+    .caption { padding-top:17px }
+    .title { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:24px; font-weight:800; letter-spacing:-.035em }
+    .toggle { font-size:24px; font-weight:400 }
+    .toggle::before { content:"+" }
+    details[open] .toggle::before { content:"−" }
+    .description { margin-top:5px; color:var(--sub) }
+    .status { margin-top:10px; color:var(--muted) }
+    .status strong { color:var(--ink); font-weight:600 }
+    .expanded { padding-top:18px; color:var(--sub) }
+    .real img,.real video { display:block; width:100%; height:auto; margin-bottom:16px }
+    .action { font-size:15px; margin-top:6px }
+    .journal ul { list-style:none; padding:0; margin-top:12px }
+    .journal li { display:grid; grid-template-columns:3em 1fr; gap:14px; padding:16px 0; color:var(--sub) }
+    .journal li + li { border-top:1px solid var(--line) }
+    time,footer { font-size:13px; color:var(--muted) }
+    time { font-variant-numeric:tabular-nums; padding-top:3px }
+    figcaption { padding-top:12px; color:var(--sub) }
+    .closing .cta { margin-top:26px }
+    footer { margin-top:60px; padding-bottom:28px }
+    footer a { display:inline-flex; align-items:center; min-height:44px }
+  </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <a class="logo" href="/" aria-label="지소어 작업실 처음으로">
-      <svg viewBox="0 0 249 249" aria-hidden="true"><path fill="currentColor" d="M83 82.5 148 50V175C148 215.9 114.9 249 74 249C33.1 249 0 215.9 0 175V168H55V217C70.5 217 83 203.6 83 187Z"/><path fill="#3366E8" d="M167 40.5 248 0V49L167 89.5Z"/></svg>
-      지소어 작업실
-    </a>
-    <div class="shift" role="group" aria-label="화면 시간대">
-      <button type="button" data-t="day" aria-pressed="false">낮</button>
-      <button type="button" data-t="night" aria-pressed="false">밤</button>
-    </div>
-  </div>
-</header>
-
 <main>
-  <div class="wrap hero">
-    <h1><span class="l l1">낮엔 공장을 돌리고,</span><span class="l l2">밤엔 AI로 만듭니다.</span></h1>
-    <p>물류·공장 자동화 엔지니어 지소어의 작업실입니다. 생각나는 건 일단 라인에 올려 보고, 만든 거랑 망한 거 전부 여기 적어요.</p>
-    <div class="now" aria-live="polite">
-      <span class="lamp" id="nowLamp" data-s="wait" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span><b id="nowT">작업실 상태 확인 중</b> <small id="nowS"></small></span>
+  <section class="hero" aria-labelledby="headline">
+    <img class="hero-media" id="hero-photo" src="assets/hero-night.jpg" width="1080" height="1920" fetchpriority="high" alt="키보드 위에 손을 올린 사람의 뒷모습과 모니터 옆 흰 고양이">
+    <div>
+      <p class="brand">지소어 작업실</p>
+      <h1 id="headline">밤마다<br>뭔가 만드는 사람</h1>
+      <p class="intro">낮엔 공장 자동화 엔지니어, 퇴근하면 AI랑 만들어요. 만드는 과정을 전부 스레드에 올려요.</p>
     </div>
-    <div class="links">
-      <a class="btn solid" href="https://www.threads.com/@jisoar.studio">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.2 22h-.1c-3 0-5.3-1-6.9-2.9C3.8 17.4 3 15 3 12.1s.8-5.3 2.2-7.1C6.8 3 9.1 2 12.1 2h.1c2.3 0 4.2.6 5.7 1.8 1.4 1.1 2.4 2.7 2.9 4.7l-1.8.5c-.9-3.4-3.3-5.1-7-5.1-2.5 0-4.4.8-5.6 2.3C5.3 7.6 4.7 9.6 4.7 12.1s.6 4.5 1.8 5.9c1.2 1.5 3.1 2.3 5.6 2.3 2.2 0 3.7-.5 4.9-1.7 1.4-1.4 1.4-3.1.9-4.2-.3-.6-.8-1.2-1.4-1.6-.2 1.1-.5 2-1 2.7-.8 1-1.9 1.6-3.3 1.6-1.1.1-2.1-.2-2.9-.7-.9-.6-1.4-1.5-1.5-2.6-.1-2.1 1.6-3.6 4.2-3.8 1-.1 1.8 0 2.6.1 0-.7-.2-1.2-.6-1.6-.4-.5-1.1-.7-2-.7-.9 0-1.9.3-2.4 1.1L8.3 7.9c.8-1.2 2.2-1.9 3.8-1.9 1.4 0 2.5.4 3.3 1.3.7.8 1.1 1.9 1.1 3.3.4.2.8.4 1.2.7 1 .7 1.8 1.6 2.2 2.7.7 1.5.8 4-1.3 6-1.6 1.5-3.5 2.2-6.4 2.3Zm.9-9.7c-.2 0-.4 0-.6 0-1.6.1-2.6.8-2.5 1.8.1 1.1 1.2 1.5 2.3 1.5 1 0 2.3-.4 2.6-2.9-.5-.2-1.1-.3-1.8-.4Z"/></svg>
-        스레드에서 말 걸기
-      </a>
-      <a class="btn ghost" href="https://www.instagram.com/jisoar.studio/">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
-        인스타그램
-      </a>
-    </div>
-    <p class="ask">제트한글 먼저 써 볼 분, 다음에 만들 거 추천해 주실 분 찾아요.</p>
-  </div>
-
-  <div class="line">
-    <div class="wrap line-head"><h2>지금 라인에 올라간 것</h2><span id="count">5 TOTES</span></div>
-    <div class="conveyor run" id="conveyor">
-      <div class="rail top"></div><div class="belt"></div><div class="rail bot"></div>
-      <div class="track" id="track"></div>
-    </div>
-  </div>
-
-  <section id="works">
-    <div class="wrap">
-      <h2>라인 현황</h2>
-      <p class="sub">다 제가 쓰려고 만들기 시작한 것들이에요.</p>
-      <ul class="works" id="workList"></ul>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>출고 기록</h2>
-      <p class="sub">만든 것, 고친 것, 망한 것. 자세한 이야기는 스레드에 올려요.</p>
-      <ol class="log">
-        <li class="label"><div><span class="no">2026.11.28 No.02</span><p><b>스레드 시작.</b> 프로필 사진을 로고에서 제 얼굴로 바꿨어요. 만드는 사람이 보이는 게 맞는 것 같아서.</p></div></li>
-        <li class="label"><div><span class="no">2026.11.28 No.01</span><p><b>제트한글</b> 손동작 시험 25개를 시뮬레이터에서 통과. 실제 폰에서는 아직이에요.</p></div></li>
-        <li class="label"><div><span class="no">2026.11.20 No.01</span><p><b>AI 사무실</b>이 인스타 릴스를 하루 두 편씩 알아서 만들기 시작했어요.</p></div></li>
-      </ol>
-      <a class="more" href="https://www.threads.com/@jisoar.studio">스레드에서 더 보기</a>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>작업실 관리자</h2>
-      <div class="pass">
-        <img class="face" src="assets/cats.jpg" alt="상자 위에 누운 하얀 랙돌과 상자 안을 내다보는 아기 랙돌" width="520" height="507">
-        <div>
-          <div class="t">STUDIO PASS</div>
-          <dl>
-            <dt>이름</dt><dd>만수, 하양이</dd>
-            <dt>소속</dt><dd>랙돌 두 마리</dd>
-            <dt>담당</dt><dd>키보드 위 순찰</dd>
-          </dl>
-        </div>
+    <div>
+      <p class="now" id="now">퇴근하면 불이 켜지는 작업실</p>
+      <a class="cta" href="https://www.threads.com/@jisoar.studio">스레드에서 지켜보기 <small>@jisoar.studio →</small></a>
+      <div class="links">
+        <a class="instagram" href="https://www.instagram.com/jisoar.studio/">인스타그램도 있어요</a>
+        <button class="still" type="button" id="still" aria-pressed="false" hidden>움직임 끄기</button>
       </div>
     </div>
   </section>
+  <section class="desk" aria-labelledby="desk-title">
+    <header class="section-intro">
+      <h2 class="section-title" id="desk-title">책상 위에 있는 것</h2>
+      <p>누르면 지금 어디까지 왔는지 열려요.</p>
+    </header>
+    <details>
+      <summary>
+        <span class="shot"><img class="photo" src="assets/desk-zet.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="휴대폰 한글 자판 위를 움직이는 손가락"></span>
+        <span class="caption">
+          <span class="title">제트한글<span class="toggle" aria-hidden="true"></span></span>
+          <span class="description">쓰던 한글 제스처 자판이 업데이트가 끊겼어요. 그래서 직접 만들어요.</span>
+          <span class="status"><strong>손대는 중</strong> · 시뮬레이터 손동작 시험 25개 통과, 실제 폰은 아직</span>
+        </span>
+      </summary>
+      <div class="expanded">
+        <p>아이폰용으로 처음부터 다시 만들고 있어요. 손에 익은 배열은 그대로 두고, 손동작 인식만 새로 짰어요.</p>
+        <a class="action" href="https://www.threads.com/@jisoar.studio">먼저 써 볼래요 (스레드로 말 걸기)</a>
+      </div>
+    </details>
+    <details class="wide">
+      <summary>
+        <span class="shot" data-loop="assets/desk-card.mp4"><img class="photo" src="assets/desk-card.jpg" width="1080" height="608" loading="lazy" decoding="async" alt="작은 화면 속에서 흰 고양이 캐릭터가 몬스터와 싸우는 게임"></span>
+        <span class="caption">
+          <span class="title">카드 헌터<span class="toggle" aria-hidden="true"></span></span>
+          <span class="description">화면 아래 띠에서 캐릭터가 혼자 사냥해요. 몬스터마다 카드가 떨어져요.</span>
+          <span class="status"><strong>손대는 중</strong> · 4주 실험 중</span>
+        </span>
+      </summary>
+      <div class="expanded">
+        <div class="real"><img src="assets/real-card.jpg" width="1080" height="591" loading="lazy" decoding="async" alt="카드 헌터 그림 시안: 숲 필드에서 카드술사와 소환사가 몬스터와 싸우는 장면"></div>
+        <p>카드를 어느 칸에 꽂느냐에 따라 효과가 달라져요. 켜 두기만 해도 혼자 강해지는 게임이에요. 위 그림은 아직 게임 화면이 아니라 분위기를 잡는 그림 시안이에요.</p>
+      </div>
+    </details>
+    <details>
+      <summary>
+        <span class="shot" data-loop="assets/desk-office.mp4"><img class="photo" src="assets/desk-office.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="책상 모니터에 열린 AI 업무 화면"></span>
+        <span class="caption">
+          <span class="title">AI 사무실<span class="toggle" aria-hidden="true"></span></span>
+          <span class="description">AI 여럿이 회의하고 일을 나눠요. 인스타 게시물도 얘네가 만들어 올려요.</span>
+          <span class="status"><strong>손대는 중</strong> · 매일 운영 중, 릴스 하루 두 편</span>
+        </span>
+      </summary>
+      <div class="expanded">
+        <p>기획, 만들기, 검수를 서로 다른 AI가 맡아요. 제가 하는 일은 마지막에 한 번 보고 올려도 되는지 고르는 거예요.</p>
+      </div>
+    </details>
+    <details class="small">
+      <summary>
+        <span class="shot"><img class="photo" src="assets/desk-signal.jpg" width="900" height="900" loading="lazy" decoding="async" alt="전원이 꺼진 코일 안테나 기판과 회로 메모"></span>
+        <span class="caption">
+          <span class="title">시험장 신호 탐지기<span class="toggle" aria-hidden="true"></span></span>
+          <span class="description">AI 안경 같은 기기가 내는 신호를 받기만 해서 찾아보는 실험이에요.</span>
+          <span class="status">잠깐 멈춤 · 실험 기기 기다리는 중</span>
+        </span>
+      </summary>
+      <div class="expanded">
+        <p>아무것도 보내지 않고 듣기만 해요. 기기가 도착하면 다시 시작해요.</p>
+      </div>
+    </details>
+    <details>
+      <summary>
+        <span class="shot" data-loop="assets/desk-gosranhi.mp4"><img class="photo" src="assets/desk-gosranhi.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="종이 봉투 위에 놓인 황동 문진"></span>
+        <span class="caption">
+          <span class="title">고스란히<span class="toggle" aria-hidden="true"></span></span>
+          <span class="description">아이들이 필요하다고 한 걸 그대로 사서 보내는 작은 후원 모임을 준비해요.</span>
+          <span class="status"><strong>준비 중</strong> · 창립 회원 모집, 2027년 1월 첫 전달</span>
+        </span>
+      </summary>
+      <div class="expanded">
+        <div class="real"><img src="assets/real-gosranhi.jpg" width="900" height="1125" loading="lazy" decoding="async" alt="고스란히 사이트 첫 화면: 아이들이 필요하다고 한 것을, 그대로"></div>
+        <p>보육원과 그룹홈에서 받은 필요 목록대로 한 달 만 원씩 모아 직접 사서 보내요. 영수증까지 전부 공개해요.</p>
+        <a class="action" href="https://gosranhi.com/">고스란히 보러 가기 →</a>
+      </div>
+    </details>
+  </section>
+  <section class="journal" aria-labelledby="journal-title">
+    <h2 class="section-title" id="journal-title">최근 기록</h2>
+    <ul>
+      <li><time datetime="2026-11-28">11.28</time><p>스레드 시작. 프로필을 로고에서 제 얼굴로 바꿨어요. 만드는 사람이 보이는 게 맞는 것 같아서.</p></li>
+      <li><time datetime="2026-11-28">11.28</time><p>제트한글 손동작 시험 25개 통과. 실제 폰에선 아직이에요.</p></li>
+      <li><time datetime="2026-11-20">11.20</time><p>AI 사무실이 릴스를 하루 두 편씩 알아서 만들기 시작했어요.</p></li>
+    </ul>
+    <a class="action" href="https://www.threads.com/@jisoar.studio">스레드에서 더 보기 →</a>
+  </section>
+  <figure class="cats">
+    <img class="photo" src="assets/cats-desk.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="책상 위에 누운 흰 고양이와 의자에서 앞발을 든 아기 고양이">
+    <figcaption>만수랑 하양이. 키보드 위 순찰 담당이에요.</figcaption>
+  </figure>
+  <section class="closing">
+    <h2>다음 거 만드는 것도<br>보고 싶으면</h2>
+    <a class="cta" href="https://www.threads.com/@jisoar.studio">스레드에서 지켜보기 <small>@jisoar.studio →</small></a>
+      <a class="instagram" href="https://www.instagram.com/jisoar.studio/">인스타그램도 있어요</a>
+  </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>회사 일을 맡기고 싶다면 <a href="https://jisoar.com/">jisoar.com</a></span>
-    <span>© 2026 JISOAR</span>
-  </div>
-</footer>
-
+<footer><a href="https://jisoar.com/">일 맡기실 분은 jisoar.com</a> · © 2026 JISOAR</footer>
 <script>
-// 라인에 올라간 것: 여기 한 곳만 고치면 컨베이어와 라인 현황이 같이 바뀐다
-var WORKS = [
-  { id:'zet',  code:'ZT-01', name:'제트한글', s:'run',  short:'아이폰 한글 제스처 키보드',
-    desc:'손에 익은 한글 제스처 자판이 업데이트가 끊겨서, 아이폰용으로 다시 만들고 있어요.', st:'시제품, 시뮬레이터에서 손동작 시험 중' },
-  { id:'card', code:'CH-01', name:'카드 헌터', s:'run',  short:'방치형 카드 RPG',
-    desc:'화면 아래 띠에서 캐릭터가 혼자 사냥해요. 몬스터마다 카드가 나오고, 꽂는 칸에 따라 효과가 달라져요.', st:'4주 실험 중' },
-  { id:'office', code:'AO-01', name:'AI 사무실', s:'run', short:'AI 여럿이 일하는 사무실',
-    desc:'여러 AI가 회의하고 일을 나눠 맡아요. 인스타 게시물도 이 사무실이 만들어 올려요.', st:'매일 운영 중' },
-  { id:'signal', code:'SG-01', name:'시험장 신호 탐지기', s:'wait', short:'AI 안경 신호 찾기 실험',
-    desc:'AI 안경 같은 기기가 내보내는 신호를 받기만 해서 찾아보는 실험이에요.', st:'실험 기기 기다리는 중' },
-  { id:'gosranhi', code:'GS-01', name:'고스란히', s:'run', short:'후원금 100% 비영리 단체',
-    desc:'받은 후원금을 한 푼도 떼지 않고 100% 그대로 전하는 비영리 후원 단체를 만들려고 해요.', st:'내년 시작을 준비하는 중' }
-];
-var COLOR = { run:'var(--run)', wait:'var(--wait)', stop:'var(--stop)' };
-var WORD = { run:'손대는 중', wait:'잠깐 멈춤', stop:'접음' };
+  const photo = document.querySelector('#hero-photo');
+  const now = document.querySelector('#now');
+  const stillBtn = document.querySelector('#still');
+  const nightAlt = photo.alt;
+  const forced = new URLSearchParams(location.search).get('t');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = navigator.connection;
+  let still = false;
+  try { still = localStorage.getItem('studio-still') === '1'; } catch (e) {}
+  let video;
+  let tried = false;
 
-(function build(){
-  var track = document.getElementById('track'), list = document.getElementById('workList');
-  function tote(w, hidden){
-    var a = document.createElement('a');
-    a.className = 'tote'; a.href = '#' + w.id;
-    if (hidden){ a.setAttribute('aria-hidden','true'); a.tabIndex = -1; }
-    a.innerHTML = '<span class="tag">' + w.code + '<span class="dot" style="background:' + COLOR[w.s] + '"></span></span>'
-      + '<span><b>' + w.name + '</b><small>' + w.short + '</small></span>';
-    return a;
+  // 움직여도 되는 때: 사용자가 끄지 않았고, 동작 줄이기·데이터 절약이 아니고, 화면이 보일 때
+  const canMove = () => !still && !motion.matches && !connection?.saveData && !document.hidden;
+
+  function stopVideo() {
+    if (!video) return;
+    const previous = video;
+    video = null;
+    previous.remove();
+    previous.pause();
+    previous.removeAttribute('src');
+    previous.load();
   }
-  // 끊김 없이 돌도록 같은 줄을 한 번 더 붙인다(두 번째 줄은 읽기 도구에서 숨김)
-  WORKS.forEach(function(w){ track.appendChild(tote(w,false)); });
-  WORKS.forEach(function(w){ track.appendChild(tote(w,true)); });
-  WORKS.forEach(function(w){
-    var li = document.createElement('li');
-    li.className = 'work'; li.id = w.id; li.dataset.s = w.s;
-    li.innerHTML = '<div><h3>' + w.name + '<em>' + w.code + '</em></h3><p>' + w.desc + '</p>'
-      + '<div class="st" data-s="' + w.s + '">' + WORD[w.s] + ', ' + w.st + '</div></div>';
-    list.appendChild(li);
+
+  function heroMode() {
+    // 한국은 연중 UTC+9를 쓴다.
+    const korea = new Date(Date.now() + 9 * 3600000);
+    const hour = korea.getUTCHours();
+    const weekday = korea.getUTCDay();
+    const working = weekday >= 1 && weekday <= 5 && hour >= 9 && hour < 18;
+    const mode = ['day', 'night'].includes(forced) ? forced :
+      working ? 'day' : hour >= 2 && hour < 7 ? 'sleep' : 'night';
+    const clock = [hour, korea.getUTCMinutes()].map(n => String(n).padStart(2, '0')).join(':');
+    return { mode, clock };
+  }
+
+  function updateStudio() {
+    const { mode, clock } = heroMode();
+    const status = document.createElement(mode === 'night' ? 'strong' : 'span');
+    status.textContent = {day:'본업 중이에요', sleep:'작업실 불 꺼짐, 자는 중', night:'작업실 불 켜짐'}[mode];
+    if (mode === 'night') status.className = 'on';
+    now.replaceChildren('지금 한국 ' + clock + ' · ', status);
+    const source = 'assets/hero-' + (mode === 'day' ? 'day' : 'night') + '.jpg';
+    if (photo.getAttribute('src') !== source) photo.src = source;
+    photo.alt = mode === 'day' ? '낮빛이 드는 빈 책상에서 잠든 고양이' : nightAlt;
+
+    // 영상이 있을 수 있는 때(밤·동작 줄이기·데이터 절약 아님)에만 '움직임 끄기' 버튼을 보인다
+    stillBtn.hidden = mode !== 'night' || motion.matches || !!connection?.saveData;
+
+    if (mode !== 'night' || !canMove()) { stopVideo(); return; }
+    if (video) { video.play()?.catch(() => {}); return; }
+    if (tried) return;
+    tried = true;
+    const clip = document.createElement('video');
+    video = clip;
+    clip.className = 'hero-media';
+    clip.style.opacity = '0';
+    clip.setAttribute('aria-hidden', 'true');
+    clip.muted = clip.defaultMuted = clip.autoplay = clip.loop = clip.playsInline = true;
+    clip.poster = source;
+    clip.addEventListener('playing', () => { clip.style.opacity = '1'; });
+    const fallback = () => { if (clip === video) stopVideo(); };
+    clip.addEventListener('error', fallback, {once:true});
+    clip.src = 'assets/hero-night.mp4';
+    photo.after(clip);
+    clip.play()?.catch(fallback);
+  }
+
+  // 가까이 샷 루프 영상: 화면 안에 있을 때만 받고 재생, 벗어나거나 움직일 수 없으면 멈추고 사진으로
+  const visible = new Set();
+  function syncLoops() {
+    for (const shot of document.querySelectorAll('[data-loop]')) {
+      let clip = shot.querySelector('video');
+      if (!visible.has(shot) || !canMove()) {
+        if (clip) { clip.pause(); clip.classList.remove('live'); }
+        continue;
+      }
+      if (!clip) {
+        clip = document.createElement('video');
+        clip.setAttribute('aria-hidden', 'true');
+        clip.muted = clip.defaultMuted = clip.loop = clip.playsInline = true;
+        clip.addEventListener('playing', () => clip.classList.add('live'));
+        clip.addEventListener('error', () => clip.remove(), {once:true});
+        clip.src = shot.dataset.loop;
+        shot.append(clip);
+      }
+      clip.play()?.catch(() => clip.classList.remove('live'));
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    const watcher = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) visible.add(target); else visible.delete(target);
+      }
+      syncLoops();
+    });
+    document.querySelectorAll('[data-loop]').forEach(el => watcher.observe(el));
+  }
+
+  function refresh() { updateStudio(); syncLoops(); }
+
+  stillBtn.addEventListener('click', () => {
+    still = !still;
+    try { localStorage.setItem('studio-still', still ? '1' : '0'); } catch (e) {}
+    stillBtn.textContent = still ? '움직임 켜기' : '움직임 끄기';
+    stillBtn.setAttribute('aria-pressed', String(still));
+    if (!still) tried = false;
+    refresh();
   });
-  document.getElementById('count').textContent = WORKS.length + ' TOTES';
-  document.getElementById('conveyor').style.setProperty('--dur', (WORKS.length * 12) + 's');
-})();
+  if (still) { stillBtn.textContent = '움직임 켜기'; stillBtn.setAttribute('aria-pressed', 'true'); }
 
-// 시간대: 한국 시간 평일 9~18시는 낮(본업 중), 그 밖은 밤(작업실 불 켜짐), 새벽 2~7시는 불 꺼짐
-(function shift(){
-  var root = document.documentElement;
-  var k = new Date(new Date().toLocaleString('en-US',{ timeZone:'Asia/Seoul' }));
-  var h = k.getHours(), d = k.getDay(), weekday = d > 0 && d < 6;
-  var hh = String(h).padStart(2,'0') + ':' + String(k.getMinutes()).padStart(2,'0');
-  var lamp = document.getElementById('nowLamp'), t = document.getElementById('nowT'), s = document.getElementById('nowS');
-  var mode = (weekday && h >= 9 && h < 18) ? 'day' : 'night';
-  if (h >= 2 && h < 7){ lamp.dataset.s = 'off'; t.textContent = '작업실 불 꺼짐'; s.textContent = '한국 ' + hh + ', 자는 중'; }
-  else if (mode === 'day'){ lamp.dataset.s = 'wait'; t.textContent = '지금은 본업 중'; s.textContent = '한국 ' + hh + ', 공장 돌리는 시간'; }
-  else { lamp.dataset.s = 'run'; t.textContent = '작업실 불 켜짐'; s.textContent = '한국 ' + hh + ', 뭔가 만드는 중'; }
-  var q = new URLSearchParams(location.search).get('t');
-  if (q === 'day' || q === 'night') mode = q;
-  function set(m){
-    root.dataset.time = m;
-    document.querySelectorAll('.shift button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.t === m)); });
-  }
-  set(mode);
-  document.querySelectorAll('.shift button').forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.t); }); });
-})();
+  refresh();
+  setInterval(updateStudio, 60000);
+  motion.addEventListener?.('change', refresh);
+  connection?.addEventListener?.('change', refresh);
+  document.addEventListener('visibilitychange', refresh);
+  addEventListener('pageshow', refresh);
 </script>
 </body>
 </html>
