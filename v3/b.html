@@ -1,0 +1,140 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지소어 작업실 · 지금 만드는 것</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--paper:#f7f5f0;--ink:#16181c;--mute:#5d6470;--rule:#e3e0d8;--blue:#174eca}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all}
+main,header,footer{max-width:1280px;width:calc(100% - 80px);margin:auto}
+header,footer,.heading,.meta,.controls,.titleline,.rowhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:2px solid var(--ink);padding:25px 0 18px}
+.brand{font-size:20px;font-weight:800;letter-spacing:-.05em;display:flex;align-items:center;gap:10px}
+.mark{width:20px;height:20px;display:block}
+.num,time,.count{font:12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.04em;color:var(--mute)}
+main{display:grid;grid-template-columns:minmax(0,280fr) minmax(0,360fr) minmax(0,560fr);grid-template-areas:"intro index detail" "window index detail" ". logs logs";gap:28px clamp(20px,2.78vw,40px);grid-template-rows:auto 1fr auto;padding:48px 0 64px;align-items:start}
+.intro{grid-area:intro}.index{grid-area:index}.detail{grid-area:detail}.window{grid-area:window;margin:0}.logs{grid-area:logs;margin-top:20px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(31px,2.85vw,41px);line-height:1.2;letter-spacing:-.075em;font-weight:780}
+.intro p{color:var(--mute);margin:18px 0;font-size:15px}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--blue)}
+.cta{display:block;background:var(--blue);color:white;text-decoration:none;padding:12px;text-align:center;font-weight:700}.cta:hover{color:white;text-decoration:underline}
+.handle{display:block;text-align:center;color:var(--mute);font-size:12px;margin:5px 0 12px}.social{font-size:13px}
+h2{font-size:21px;letter-spacing:-.045em}.heading{border-bottom:2px solid var(--ink);padding-bottom:12px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.row{position:relative;display:block;width:100%;padding:17px 5px 17px 34px;border:0;border-bottom:1px solid var(--rule);text-align:left;background:transparent}
+.row .num{position:absolute;left:3px;top:20px}.row strong{font-size:19px;letter-spacing:-.04em}.status{font-size:12px;color:var(--mute)}
+.row small{display:block;font-size:14px;color:var(--mute);margin-top:4px}.row time{display:block;margin-top:7px}
+button.row:hover,button.row[aria-expanded=true]{background:#eeede7}button.row[aria-expanded=true] strong,button.row[aria-expanded=true] .num{color:var(--blue)}
+.panel{border-top:2px solid var(--ink);padding-top:15px}.meta{margin-bottom:5px}.meta .num{color:var(--blue)}h3{font-size:38px;line-height:1.2;letter-spacing:-.06em}.titleline{justify-content:flex-start;align-items:baseline}
+.desc{margin:6px 0 18px;color:var(--mute)}
+.capture{display:block;width:100%;aspect-ratio:1170/774;object-fit:contain;background:#efede7;border:1px solid var(--rule)}.portrait{aspect-ratio:560/500}
+.controls{align-items:baseline;margin-top:7px}.controls figcaption,.window figcaption{font-size:12px;color:var(--mute)}
+.choices{display:flex;gap:4px}.choices button,.window button{background:none;border:0;padding:5px;color:var(--mute);font-size:13px}.choices button[aria-pressed=true]{color:var(--blue);box-shadow:inset 0 -2px var(--blue)}
+dl{margin:19px 0 0}dl div,.log{display:grid;grid-template-columns:75px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--rule)}dt{font-size:13px;font-weight:700;color:var(--blue)}dd{margin:0;font-size:15px}
+.window video{width:100%;aspect-ratio:16/9;display:block;object-fit:cover;border:1px solid var(--rule)}.window figcaption{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.log{font-size:15px}.heading+.log{border:0}footer{border-top:1px solid var(--ink);padding:20px 0 30px;font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+@media(min-width:901px){.intro{position:sticky;top:20px}}
+@media(max-width:900px){
+main,header,footer{width:calc(100% - 40px)}header{padding:14px 0 10px}.brand{font-size:17px}
+main{display:flex;flex-direction:column;gap:24px;padding:20px 0 36px}main>*{width:100%}.detail{display:none}
+h1{font-size:32px;max-width:18em}.intro p{font-size:14px;margin:9px 0 12px}.handle{display:inline-block;margin:6px 12px 0 0}.social{font-size:12px}
+.heading{padding-bottom:7px}h2{font-size:19px}.row{padding:9px 2px 9px 28px}.row strong{font-size:17px}.row .num{top:12px}.row small{font-size:13px;margin-top:1px}.row time{display:none}.panel{padding:16px 0 20px;border-bottom:1px solid var(--ink)}h3{font-size:29px}.desc{font-size:14px}.logs{margin:0}.log{grid-template-columns:46px 1fr}.window video{max-height:320px}
+}
+</style>
+</head>
+<body>
+<header><span class="brand"><svg class="mark" viewBox="0 0 249 249" aria-hidden="true"><path fill="currentColor" d="M83 82.5 148 50V175C148 215.9 114.9 249 74 249C33.1 249 0 215.9 0 175V168H55V217C70.5 217 83 203.6 83 187Z"/><path fill="#3366E8" d="M167 40.5 248 0V49L167 89.5Z"/></svg>지소어 작업실</span><time datetime="2026-11-29">2026.11.29</time></header>
+<main>
+<section class="intro"><h1>낮엔 물류·공장 자동화, 밤엔 AI랑 직접 만듭니다.</h1><p>만드는 과정은 전부 스레드에 올려요. 잘 된 것도, 망한 것도.</p><a class="cta" href="https://www.threads.com/@jisoar.studio">스레드에서 다음 소식 받기 ↗</a><small class="handle">@jisoar.studio</small><a class="social" href="https://www.instagram.com/jisoar.studio/">인스타그램 @jisoar.studio</a></section>
+<section class="index" aria-labelledby="index-title"><div class="heading"><h2 id="index-title">지금 만드는 것</h2><span class="count">05</span></div><div id="rows"></div></section>
+<div class="detail" id="detail"></div>
+<figure class="window"><video id="night" muted playsinline preload="none" poster="img/night-window.jpg" aria-label="밤 작업대"></video><figcaption>밤 작업대<button id="motion" type="button">영상 끄기</button></figcaption></figure>
+<section class="logs"><div class="heading"><h2>최근 기록</h2></div>
+<p class="log"><time>11.29</time>인스타 방향을 바꿨어요. 남의 도구 팁 말고, 제가 직접 만든 것만 올립니다.</p>
+<p class="log"><time>11.28</time>스레드 시작. 프로필을 로고에서 제 얼굴로 바꿨어요.</p>
+<p class="log"><time>11.28</time>제트한글 손동작 시험 25개 통과. 실제 폰에선 아직이에요.</p></section>
+</main>
+<footer><span>일 맡기실 분은 <a href="https://jisoar.com/">jisoar.com</a></span><span>© 2026 JISOAR</span></footer>
+<script>
+const projects = [
+ ['제트한글','시험 중','11.28','손가락을 그어 한글을 쓰는 아이폰 키보드','쓰던 제스처 자판 업데이트가 끊겨 직접 다시 만드는 중. 시뮬레이터에서 손동작 시험 25개 통과.','실제 아이폰에서 써 보기. 먼저 써 볼 분은 스레드로 말 걸어 주세요.','코드 기준 화면, 실제 폰 캡처는 곧',[['zet-hangul','한글'],['zet-english','영문'],['zet-numbers','숫자']]],
+ ['카드 헌터','4주 실험 중','11.17','혼자 사냥하는 방치형 카드 RPG','몬스터마다 카드가 떨어지고, 꽂는 칸에 따라 효과가 달라지는 구조. 그림 방향을 고르는 중.','몬스터 카드 그림.','그림 입히기 전, 규칙부터 맞추는 중',[['card-card-drop','카드 획득'],['card-gear-cards','장착'],['card-shop-gacha','상점']]],
+ ['AI 사무실','방향 바꾸는 중','11.29','여러 AI가 일을 나눠 맡는 작업실','AI 팁 카드를 매일 자동으로 올리던 걸 멈추고, 직접 만든 것만 올리기로 바꿨어요.','바뀐 방식으로 첫 게시물.','11월 초 AI 사무실 화면',[['office-day','낮'],['office-night','밤']]],
+ ['시험장 신호 탐지기','멈춤','11.13','AI 안경 같은 기기의 신호를 듣기만 해서 찾는 실험'],
+ ['고스란히','준비 중','2027.01 첫 전달','아이들이 필요하다고 한 걸 그대로 사서 보내는 작은 후원 모임','창립 회원 모집. 한 달 만 원씩 모아 직접 사서 보내고 영수증까지 공개.','첫 전달. → <a href="https://gosranhi.com/">gosranhi.com</a>','gosranhi.com 첫 화면',[['gosranhi-site','첫 화면']]]
+];
+const narrow = matchMedia('(max-width:900px)');
+const rows = document.querySelector('#rows');
+const panel = document.createElement('section');
+panel.className = 'panel';
+panel.id = 'project-detail';
+panel.setAttribute('aria-labelledby','selected-title');
+const number = i => String(i + 1).padStart(2,'0');
+let active = null;
+function selectProject(index){
+ active = index;
+ rows.querySelectorAll('button.row').forEach(row => row.setAttribute('aria-expanded',String(Number(row.dataset.index) === index)));
+ if(index === null){ panel.remove(); return; }
+ const [name,status,date,desc,now,next,caption,images] = projects[index];
+ panel.innerHTML = '<div class="meta"><span class="num">'+number(index)+' / 05</span><time>'+date+'</time></div><div class="titleline"><h3 id="selected-title">'+name+'</h3><span class="status">'+status+'</span></div><p class="desc">'+desc+'</p><figure><img class="capture" alt=""><div class="controls"><figcaption>'+caption+'</figcaption><div class="choices"></div></div></figure><dl><div><dt>지금 결과</dt><dd>'+now+'</dd></div><div><dt>다음 확인</dt><dd>'+next+'</dd></div></dl>';
+ const img = panel.querySelector('img');
+ img.classList.toggle('portrait',index === 4);
+ const choices = panel.querySelector('.choices');
+ function show(i){
+   img.src = 'img/'+images[i][0]+'.jpg';
+   img.alt = name+' '+images[i][1]+' 화면';
+   Array.from(choices.children).forEach((button,n) => button.setAttribute('aria-pressed',String(n === i)));
+ }
+ if(images.length > 1) images.forEach((entry,i) => {
+   const button = document.createElement('button');
+   button.textContent = entry[1];
+   button.onclick = () => show(i);
+   choices.append(button);
+ });
+ show(0);
+ if(narrow.matches) rows.querySelector('[data-index="'+index+'"]').after(panel);
+ else document.querySelector('#detail').append(panel);
+}
+projects.forEach(([name,status,date,desc,,,,images],i) => {
+ const row = document.createElement(images ? 'button' : 'div');
+ row.className = 'row';
+ row.dataset.index = i;
+ row.innerHTML = '<span class="num">'+number(i)+'</span><span class="rowhead"><strong>'+name+'</strong><span class="status">'+status+'</span></span><small>'+desc+'</small><time>'+date+'</time>';
+ if(images){
+   row.setAttribute('aria-controls','project-detail');
+   row.onclick = () => selectProject(narrow.matches && active === i ? null : i);
+ }
+ rows.append(row);
+});
+function layout(){ selectProject(narrow.matches ? null : active ?? 0); }
+narrow.addEventListener('change',layout);
+layout();
+const film = document.querySelector('#night');
+const toggle = document.querySelector('#motion');
+const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+const connection = navigator.connection;
+let visible = false, enabled = true;
+function syncFilm(){
+ const still = reduced.matches || connection?.saveData;
+ toggle.hidden = Boolean(still);
+ if(still || !enabled){
+   film.pause();
+   if(film.hasAttribute('src')){ film.removeAttribute('src'); film.load(); }
+ }else if(visible && !document.hidden){
+   if(!film.hasAttribute('src')) film.src = 'img/night-window.mp4';
+   if(!film.ended) film.play().catch(() => {});
+ }else film.pause();
+}
+new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; syncFilm(); }).observe(film);
+toggle.onclick = () => { enabled = !enabled; toggle.textContent = enabled ? '영상 끄기' : '영상 켜기'; syncFilm(); };
+document.addEventListener('visibilitychange',syncFilm);
+reduced.addEventListener('change',syncFilm);
+connection?.addEventListener('change',syncFilm);
+syncFilm();
+</script>
+</body>
+</html>

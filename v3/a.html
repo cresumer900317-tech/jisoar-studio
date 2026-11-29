@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지소어 작업실 — 시안 A</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* 시안 A (Gemini 컨셉: 낮의 색인, 밤의 책상) — PC는 왼쪽 고정 + 오른쪽 밀착지 */
+  :root { --bg:#f7f5f0; --ink:#16181c; --sub:#5d6470; --line:#e3e0d8; --mat:#efece6; --blue:#174eca; --pad:20px }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "Pretendard Variable",sans-serif; word-break:keep-all }
+  a { color:inherit }
+  h1,h2,h3,p,ul,ol,figure { margin:0; padding:0 }
+  ul,ol { list-style:none }
+  :focus-visible { outline:2px solid var(--blue); outline-offset:3px }
+
+  .side { padding:28px var(--pad) 8px }
+  .brand { font-size:14px; font-weight:700 }
+  h1 { margin-top:18px; font-size:30px; line-height:1.25; font-weight:800; letter-spacing:-.03em }
+  .lead { margin-top:10px; color:var(--sub); font-size:15px }
+  .follow { display:flex; justify-content:space-between; align-items:center; margin-top:20px; padding:15px 18px; background:var(--blue); color:#fff; text-decoration:none; font-weight:800; font-size:16px; border-radius:2px }
+  .follow small { font-weight:500; opacity:.85; font-size:13px }
+  .ig { display:inline-block; margin-top:10px; font-size:14px; color:var(--sub) }
+
+  .index { margin-top:26px; border-top:1px solid var(--ink) }
+  .index a { display:grid; grid-template-columns:2.2em 1fr auto; gap:8px; align-items:baseline; padding:11px 0; border-bottom:1px solid var(--line); text-decoration:none }
+  .index .no { font-size:13px; color:var(--sub); font-variant-numeric:tabular-nums }
+  .index b { font-weight:700 }
+  .index .st { font-size:13px; color:var(--sub); }
+  .index .st.run { color:var(--blue) }
+
+  .window { margin-top:22px }
+  .window .frame { position:relative; aspect-ratio:16/9; background:#1a1816; overflow:hidden }
+  .window img, .window video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block }
+  .window video { pointer-events:none }
+  .window .cap { display:flex; justify-content:space-between; margin-top:8px; font-size:13px; color:var(--sub) }
+  .window button { border:0; background:none; padding:0; font:inherit; color:var(--sub); text-decoration:underline; cursor:pointer }
+
+  .work { padding:44px var(--pad) 0; scroll-margin-top:16px }
+  .work-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; border-top:1px solid var(--ink); padding-top:14px }
+  .work h2 { font-size:24px; font-weight:800; letter-spacing:-.03em }
+  .work h2 span { font-size:14px; color:var(--sub); font-weight:600; margin-right:8px; font-variant-numeric:tabular-nums }
+  .work .st { font-size:13px; color:var(--sub); white-space:nowrap }
+  .work .st.run { color:var(--blue) }
+  .work .one { margin-top:6px; font-size:16px }
+  .work dl { margin:12px 0 0; display:grid; grid-template-columns:3em 1fr; gap:4px 10px; font-size:14px; color:var(--sub) }
+  .work dt { font-weight:700; color:var(--ink) }
+  .work dd { margin:0 }
+  .work .go { display:inline-block; margin-top:10px; font-size:14px; font-weight:700; color:var(--blue) }
+
+  /* 밀착지: 높이 고정, 너비는 원본 비율대로 */
+  .sheet { display:flex; gap:12px; margin-top:16px; overflow-x:auto; padding-bottom:6px; scroll-snap-type:x mandatory }
+  .sheet figure { flex:none; scroll-snap-align:start; background:var(--mat); padding:10px }
+  .sheet img { display:block; height:200px; width:auto; border:1px solid var(--line) }
+  .sheet figcaption { margin-top:6px; font-size:12px; color:var(--sub); max-width:100% }
+
+  .log { padding:48px var(--pad) 0 }
+  .log h2, .cats h2 { font-size:14px; font-weight:700; border-top:1px solid var(--ink); padding-top:12px }
+  .log li { display:grid; grid-template-columns:3.2em 1fr; gap:10px; padding:12px 0; border-bottom:1px solid var(--line); font-size:15px }
+  .log time { color:var(--sub); font-size:13px; font-variant-numeric:tabular-nums; padding-top:2px }
+  .cats { padding:48px var(--pad) 0 }
+  .cats figure { display:flex; gap:14px; align-items:center; margin-top:12px }
+  .cats img { width:120px; height:auto; display:block; border:1px solid var(--line) }
+  .cats p { font-size:15px; color:var(--sub) }
+  .end { padding:48px var(--pad) 0 }
+  .end p { font-size:22px; font-weight:800; letter-spacing:-.03em }
+  footer { padding:40px var(--pad) 32px; font-size:13px; color:var(--sub) }
+
+  /* PC: 왼쪽 38% 고정 / 오른쪽 62% 스크롤 */
+  @media (min-width:1024px) {
+    :root { --pad:48px }
+    body { display:grid; grid-template-columns:38% 62% }
+    .side { position:sticky; top:0; height:100vh; overflow:auto; padding:48px 40px 40px 56px; border-right:1px solid var(--line) }
+    h1 { font-size:38px }
+    .main { padding:24px 56px 0 0 }
+    .work, .log, .cats, .end { padding-left:48px; padding-right:0 }
+    .sheet { overflow:visible; flex-wrap:wrap }
+    .sheet img { height:300px }
+    footer { padding-left:48px }
+  }
+</style>
+</head>
+<body>
+<aside class="side">
+  <p class="brand">지소어 작업실</p>
+  <h1>낮엔 물류·공장 자동화,<br>밤엔 AI랑 직접 만듭니다.</h1>
+  <p class="lead">만드는 과정은 전부 스레드에 올려요. 잘 된 것도, 망한 것도.</p>
+  <a class="follow" href="https://www.threads.com/@jisoar.studio">스레드에서 다음 소식 받기 ↗ <small>@jisoar.studio</small></a>
+  <a class="ig" href="https://www.instagram.com/jisoar.studio/">인스타그램 @jisoar.studio</a>
+
+  <ol class="index" aria-label="지금 만드는 것">
+    <li><a href="#zet"><span class="no">01</span><b>제트한글</b><span class="st run">시험 중</span></a></li>
+    <li><a href="#card"><span class="no">02</span><b>카드 헌터</b><span class="st run">4주 실험</span></a></li>
+    <li><a href="#office"><span class="no">03</span><b>AI 사무실</b><span class="st run">방향 바꾸는 중</span></a></li>
+    <li><a href="#signal"><span class="no">04</span><b>시험장 신호 탐지기</b><span class="st">멈춤</span></a></li>
+    <li><a href="#gosranhi"><span class="no">05</span><b>고스란히</b><span class="st run">준비 중</span></a></li>
+  </ol>
+
+  <div class="window">
+    <div class="frame"><img id="winImg" src="img/night-window.jpg" width="960" height="540" alt="밤, 램프 아래 모니터와 옆에 앉은 흰 고양이"></div>
+    <p class="cap"><span id="now">퇴근하면 불이 켜지는 작업실</span><button type="button" id="still" hidden>움직임 끄기</button></p>
+  </div>
+</aside>
+
+<main class="main">
+  <section class="work" id="zet">
+    <div class="work-head"><h2><span>01</span>제트한글</h2><span class="st run">시험 중 · 11.28</span></div>
+    <p class="one">손가락을 그어 한글을 쓰는 아이폰 키보드</p>
+    <dl><dt>지금</dt><dd>쓰던 제스처 자판 업데이트가 끊겨 직접 다시 만드는 중. 시뮬레이터에서 손동작 시험 25개 통과.</dd>
+        <dt>다음</dt><dd>실제 아이폰에서 써 보기. 먼저 써 볼 분은 스레드로 말 걸어 주세요.</dd></dl>
+    <div class="sheet">
+      <figure><img src="img/zet-hangul.jpg" width="1170" height="774" loading="lazy" alt="제트한글 한글 자판: 키마다 위아래 좌우로 밀면 나오는 글자가 적힌 3x4 배열"><figcaption>한글 · 코드 기준 화면</figcaption></figure>
+      <figure><img src="img/zet-english.jpg" width="1170" height="774" loading="lazy" alt="제트한글 영문 쿼티 자판"><figcaption>영문</figcaption></figure>
+      <figure><img src="img/zet-numbers.jpg" width="1170" height="774" loading="lazy" alt="제트한글 숫자 자판"><figcaption>숫자 · 실제 폰 캡처는 곧</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="work" id="card">
+    <div class="work-head"><h2><span>02</span>카드 헌터</h2><span class="st run">4주 실험 · 11.17</span></div>
+    <p class="one">혼자 사냥하는 방치형 카드 RPG</p>
+    <dl><dt>지금</dt><dd>몬스터마다 카드가 떨어지고, 꽂는 칸에 따라 효과가 달라져요. 그림 입히기 전, 규칙부터 맞추는 중.</dd>
+        <dt>다음</dt><dd>몬스터 카드 그림.</dd></dl>
+    <div class="sheet">
+      <figure><img src="img/card-card-drop.jpg" width="1200" height="675" loading="lazy" alt="회색 상자 판 게임 화면: 등급별 카드 다섯 장이 떨어지고 신화 카드 알림"><figcaption>카드가 떨어지는 순간</figcaption></figure>
+      <figure><img src="img/card-gear-cards.jpg" width="1200" height="675" loading="lazy" alt="장비 칸마다 몬스터 카드를 끼운 창"><figcaption>장비 칸에 카드 꽂기</figcaption></figure>
+      <figure><img src="img/card-shop-gacha.jpg" width="1200" height="675" loading="lazy" alt="카드 상인의 골드 뽑기 창"><figcaption>골드로 카드 뽑기 · 그림 입히기 전</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="work" id="office">
+    <div class="work-head"><h2><span>03</span>AI 사무실</h2><span class="st run">방향 바꾸는 중 · 11.29</span></div>
+    <p class="one">여러 AI가 일을 나눠 맡는 작업실</p>
+    <dl><dt>지금</dt><dd>AI 팁 카드를 매일 자동으로 올리던 걸 멈추고, 직접 만든 것만 올리기로 바꿨어요.</dd>
+        <dt>다음</dt><dd>바뀐 방식으로 첫 게시물.</dd></dl>
+    <div class="sheet">
+      <figure><img src="img/office-day.jpg" width="1200" height="475" loading="lazy" alt="도트 그림 사무실 낮 장면, 통창 밖 강과 도시, 자리에서 일하는 직원 둘"><figcaption>낮의 사무실 · 11월 초</figcaption></figure>
+      <figure><img src="img/office-night.jpg" width="1200" height="475" loading="lazy" alt="같은 사무실의 밤 장면"><figcaption>밤의 사무실</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="work" id="signal">
+    <div class="work-head"><h2><span>04</span>시험장 신호 탐지기</h2><span class="st">멈춤 · 11.13</span></div>
+    <p class="one">AI 안경 같은 기기의 신호를 듣기만 해서 찾는 실험</p>
+    <dl><dt>지금</dt><dd>블루투스 신호를 받아 보는 시제품까지. 아무것도 보내지 않아요.</dd>
+        <dt>다음</dt><dd>실험 기기가 오면 다시.</dd></dl>
+  </section>
+
+  <section class="work" id="gosranhi">
+    <div class="work-head"><h2><span>05</span>고스란히</h2><span class="st run">준비 중 · 2027.01</span></div>
+    <p class="one">아이들이 필요하다고 한 걸 그대로 사서 보내는 작은 후원 모임</p>
+    <dl><dt>지금</dt><dd>창립 회원 모집. 한 달 만 원씩 모아 직접 사서 보내고 영수증까지 공개.</dd>
+        <dt>다음</dt><dd>2027년 1월 첫 전달.</dd></dl>
+    <div class="sheet">
+      <figure><img src="img/gosranhi-site.jpg" width="900" height="1125" loading="lazy" alt="고스란히 사이트 첫 화면"><figcaption>gosranhi.com</figcaption></figure>
+    </div>
+    <a class="go" href="https://gosranhi.com/">고스란히 보러 가기 →</a>
+  </section>
+
+  <section class="log">
+    <h2>최근 기록</h2>
+    <ul>
+      <li><time datetime="2026-11-29">11.29</time><span>인스타 방향을 바꿨어요. 남의 도구 팁 말고, 제가 직접 만든 것만 올립니다.</span></li>
+      <li><time datetime="2026-11-28">11.28</time><span>스레드 시작. 프로필을 로고에서 제 얼굴로 바꿨어요.</span></li>
+      <li><time datetime="2026-11-28">11.28</time><span>제트한글 손동작 시험 25개 통과. 실제 폰에선 아직이에요.</span></li>
+    </ul>
+  </section>
+
+  <section class="cats">
+    <h2>작업실 관리자</h2>
+    <figure><img src="img/cats.jpg" width="520" height="507" loading="lazy" alt="상자 위 흰 랙돌과 상자 안 아기 랙돌"><p>만수랑 하양이. 키보드 위 순찰 담당이에요.</p></figure>
+  </section>
+
+  <section class="end">
+    <p>다음 거 만드는 것도 보고 싶으면</p>
+    <a class="follow" href="https://www.threads.com/@jisoar.studio">스레드에서 다음 소식 받기 ↗ <small>@jisoar.studio</small></a>
+  </section>
+  <footer><a href="https://jisoar.com/">일 맡기실 분은 jisoar.com</a> · © 2026 JISOAR</footer>
+</main>
+<script src="win.js"></script>
+</body>
+</html>
