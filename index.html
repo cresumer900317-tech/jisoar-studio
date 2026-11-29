@@ -73,14 +73,6 @@
   .sheet img, .sheet video { display:block; height:200px; width:auto; border:1px solid var(--line); background:#1a1816 }
   .sheet figcaption { margin-top:6px; font-size:12px; color:var(--sub); max-width:100% }
 
-  .log { padding:48px var(--pad) 0 }
-  .log h2, .cats h2 { font-size:14px; font-weight:700; border-top:1px solid var(--ink); padding-top:12px }
-  .log li { display:grid; grid-template-columns:3.2em 1fr; gap:10px; padding:12px 0; border-bottom:1px solid var(--line); font-size:15px }
-  .log time { color:var(--sub); font-size:13px; font-variant-numeric:tabular-nums; padding-top:2px }
-  .cats { padding:48px var(--pad) 0 }
-  .cats figure { display:flex; gap:14px; align-items:center; margin-top:12px }
-  .cats img { width:120px; height:auto; display:block; border:1px solid var(--line) }
-  .cats p { font-size:15px; color:var(--sub) }
   .end { padding:48px var(--pad) 0 }
   .end p { font-size:22px; font-weight:800; letter-spacing:-.03em }
   footer { padding:40px var(--pad) 32px; font-size:13px; color:var(--sub) }
@@ -98,7 +90,7 @@
     .window { margin:0 0 0 48px }
     .window .cap { padding:0 }
     .mid { margin:40px 0 0 48px }
-    .work, .log, .cats, .end { padding-left:48px; padding-right:0 }
+    .work, .end { padding-left:48px; padding-right:0 }
     /* PC 밀착지: 대표 그림 크게 + 나머지 오른쪽에 작게 */
     .sheet { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); align-items:start; overflow:visible; padding-bottom:0 }
     .sheet figure:first-child { grid-row:span 2 }
@@ -144,7 +136,7 @@
     <div class="work-head"><h2><span>01</span>컨베이어 모니터링</h2><span class="st">완성 · 11.29</span></div>
     <p class="one">가상의 컨베이어 라인을 실시간으로 지켜보는 화면</p>
     <dl><dt>지금</dt><dd>Node-RED로 투입·이송·분기·배출 4구간을 흉내 내고, ThingsBoard로 상태·전류·알람을 한 화면에 모았어요. 평소엔 전부 회색이고, 문제가 생긴 곳에만 색이 들어와요.</dd>
-        <dt>다음</dt><dd>걸림이 나면 화면이 어떻게 바뀌는지 스레드에 짧게 올릴게요.</dd></dl>
+        <dt>다음</dt><dd>비상정지·과부하 장면도 영상으로 찍기.</dd></dl>
     <div class="sheet">
       <figure><img src="v3/img/conveyor-overload.jpg" width="1200" height="750" loading="lazy" alt="컨베이어 대시보드: 이송 구간이 주황 테두리로 과부하 정지, 전류 그래프가 경고선을 넘었다가 떨어짐, 알람 표에 전류 높음 뒤 과부하 정지"><figcaption>이송 과부하: 경고가 먼저, 20초 뒤 정지</figcaption></figure>
       <figure><video src="v3/img/conveyor-jam.mp4" poster="v3/img/conveyor-jam.jpg" width="1200" height="750" controls muted playsinline preload="none" aria-label="분기 걸림부터 복구까지 15초 영상"></video><figcaption>분기 걸림부터 복구까지 · 3배속</figcaption></figure>
@@ -153,7 +145,7 @@
   </section>
 
   <div class="mid">
-    <p><b>다음 기록</b> 걸림이 나면 화면이 어떻게 바뀌는지 스레드에 올려요.</p>
+    <p><b>다음 기록</b> 새 작품과 바뀐 점은 스레드에서 먼저 알려요.</p>
     <a class="follow" href="https://www.threads.com/@jisoar.studio">스레드에서 다음 소식 받기 ↗ <small>@jisoar.studio</small></a>
   </div>
 
@@ -224,21 +216,6 @@
       <figure><img src="v3/img/gosranhi-site.jpg" width="900" height="1125" loading="lazy" alt="고스란히 사이트 첫 화면"><figcaption>gosranhi.com</figcaption></figure>
     </div>
     <a class="go" href="https://gosranhi.com/">고스란히 보러 가기 →</a>
-  </section>
-
-  <section class="log">
-    <h2>최근 기록</h2>
-    <ul>
-      <li><time datetime="2026-11-29">11.29</time><span>컨베이어 모니터링 완성. 걸림과 과부하 장면까지 찍었어요.</span></li>
-      <li><time datetime="2026-11-29">11.29</time><span>인스타 방향을 바꿨어요. 남의 도구 팁 말고, 제가 직접 만든 것만 올립니다.</span></li>
-      <li><time datetime="2026-11-28">11.28</time><span>스레드 시작. 프로필을 로고에서 제 얼굴로 바꿨어요.</span></li>
-      <li><time datetime="2026-11-28">11.28</time><span>제트한글 손동작 시험 25개 통과. 실제 폰에선 아직이에요.</span></li>
-    </ul>
-  </section>
-
-  <section class="cats">
-    <h2>작업실 관리자</h2>
-    <figure><img src="v3/img/cats.jpg" width="520" height="507" loading="lazy" alt="상자 위 흰 랙돌과 상자 안 아기 랙돌"><p>만수랑 하양이. 키보드 위 순찰 담당이에요.</p></figure>
   </section>
 
   <section class="end">
