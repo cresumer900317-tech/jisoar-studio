@@ -182,7 +182,7 @@
   /* ===== redesign4 (2026-12-13) =====
      1) 높은 PC 화면(세로 1200px 이상, 예: 2560x1440): H1 두 줄을 네 줄로 나눠 56px 이상.
         한 줄 고정 + 공식 100cqi/8(가장 긴 줄 '멈췄는지 찾다가' 8칸). 왼쪽 열은 최대 720px.
-        세로가 낮은 PC(1920x1080 등)는 두 줄 그대로 둬서 왼쪽 작품 목록 01~07 이 한 화면에 남게 한다.
+        세로가 낮은 PC(1920x1080 등, 1240px 이상)는 두 줄 그대로 둬서 왼쪽 작품 목록 01~07 이 한 화면에 남게 한다.
      2) 넓은 화면: 오른쪽 본문을 1500px 에서 멈춰 글줄이 1800px 까지 늘어나지 않게,
         960px 원본 사진이 두 배 가까이 늘어나 흐려지지 않게. */
   h1 .p { display:inline }
@@ -190,7 +190,8 @@
     body { grid-template-columns:clamp(400px,36vw,720px) minmax(0,1fr) }
     .main { max-width:1500px }
   }
-  @media (min-width:1024px) and (min-height:1200px) {
+  /* 좁은 PC(1024~1239px): 왼쪽 열이 400px 라 두 줄 고정이 30px 에서도 39px 넘친다(redesign3 부터 있던 문제) → 이 폭도 네 줄 */
+  @media (min-width:1024px) and (min-height:1200px), (min-width:1024px) and (max-width:1239px) {
     h1 { --chars:8; font-size:clamp(34px, calc(100cqi / var(--chars)), 72px); line-height:1.08 }
     h1 .p { display:block; white-space:nowrap }
     .lead { font-size:clamp(15px, .4vw + 10px, 18px) }
