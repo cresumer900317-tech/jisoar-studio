@@ -128,6 +128,9 @@
   .group-head p { margin-top:8px; color:var(--sub); font-size:15px }
   @media (min-width:1024px) { .group-head { margin-left:48px; padding-left:0; padding-right:0 } }
   .title-block { margin-top:12px; font:600 12px "IBM Plex Mono","Pretendard Variable",ui-monospace,monospace; letter-spacing:.08em; color:var(--sub); text-transform:uppercase }
+  /* redesign3 §8-5: 390px에서 누를 수 있는 것은 높이 44px 이상 */
+  .ig, .work .go, footer a { display:inline-flex; align-items:center; min-height:44px }
+  .window button { min-height:44px; padding:0 4px }
   :root { --blue:#0b7a3e; --night:#121518; --night-line:#30363c; --night-sub:#9aa3ab }
   ::selection { background:#0b7a3e; color:#fff }
   .side { background:var(--night); color:var(--paper); padding-bottom:32px; container-type:inline-size }
