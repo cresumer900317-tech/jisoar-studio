@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.2.5/latin-600.css">
 <style>
   /* 시안 A (Gemini 컨셉: 낮의 색인, 밤의 책상) — PC는 왼쪽 고정 + 오른쪽 밀착지 */
-  :root { --bg:#f2f1eb; --ink:#121518; --sub:#50565d; --line:#d3d3cb; --mat:#e7e6df; --blue:#0b7a3e; --run:#0b7a3e; --run-hover:#08602f; --run-lamp:#3ddc84; --fault:#b3261e; --fault-lamp:#e5483a; --standby:#8a9096; --ink-2:#1b1f23; --ink-line:#30363c; --ink-mut:#9aa3ab; --panel:#cbd0cc; --plate:#e3e5e1; --plate-edge:#8e9490; --pad:20px }
+  :root { --bg:#f2f1eb; --paper:#f2f1eb; --ink:#121518; --sub:#50565d; --line:#d3d3cb; --mat:#e7e6df; --blue:#0b7a3e; --run:#0b7a3e; --run-hover:#08602f; --run-lamp:#3ddc84; --fault:#b3261e; --fault-lamp:#e5483a; --standby:#8a9096; --ink-2:#1b1f23; --ink-line:#30363c; --ink-mut:#9aa3ab; --panel:#cbd0cc; --plate:#e3e5e1; --plate-edge:#8e9490; --pad:20px }
   * { box-sizing:border-box }
   body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "Pretendard Variable",sans-serif; word-break:keep-all }
   a { color:inherit }
@@ -46,7 +46,7 @@
 
   /* 밤 창문: 폰은 화면 끝까지 꽉, PC는 오른쪽 맨 위에 크게 */
   .window { margin-top:28px }
-  .window .frame { position:relative; aspect-ratio:16/9; background:#1a1816; overflow:hidden }
+  .window .frame { position:relative; aspect-ratio:16/9; background:#1b1f23; overflow:hidden }
   .window .cap { padding:0 var(--pad) }
   .window img, .window video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block }
   .window video { pointer-events:none }
@@ -75,7 +75,7 @@
   /* 밀착지: 높이 고정, 너비는 원본 비율대로 */
   .sheet { display:flex; gap:12px; margin-top:16px; overflow-x:auto; padding-bottom:6px; scroll-snap-type:x mandatory }
   .sheet figure { flex:none; scroll-snap-align:start; background:var(--mat); padding:10px }
-  .sheet img, .sheet video { display:block; height:200px; width:auto; border:1px solid var(--line); background:#1a1816 }
+  .sheet img, .sheet video { display:block; height:200px; width:auto; border:1px solid var(--line); background:#1b1f23 }
   .sheet figcaption { margin-top:6px; font-size:12px; color:var(--sub); max-width:100% }
 
   .end { padding:48px var(--pad) 0 }
