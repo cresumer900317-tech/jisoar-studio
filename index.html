@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://jisoar-visits.gsdist.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>지소어 작업실 | 만든 것과 만드는 중인 것</title>
 <meta name="description" content="회사 일을 프로그램으로 바꾸는 개발자의 작업실이에요. AI 사무실, 크리슈머, 만수·하양이부터 만드는 중인 게임과 앱까지 모아 뒀어요.">
@@ -64,11 +66,11 @@ h1 span{white-space:nowrap}
 
 /* 만들고 준비하는 것: 한 줄에 하나 */
 .works{padding:104px 0 80px}
-h3{font-size:clamp(26px,2.4vw,34px);font-weight:800;letter-spacing:-.02em;margin:0 0 36px}
+.sh{font-size:clamp(26px,2.4vw,34px);line-height:1.3;font-weight:800;letter-spacing:-.02em;margin:0 0 36px}
 .item{display:grid;grid-template-columns:48px minmax(0,1fr) 300px;gap:24px;padding:28px 0;border-top:1px solid var(--rule);align-items:start}
 .item:last-child{border-bottom:1px solid var(--rule)}
 .item .n{font:13px var(--mono);color:var(--muted);padding-top:5px}
-.item h4{font-size:19px;font-weight:700;margin:0 0 4px}
+.item h3{font-size:19px;font-weight:700;margin:0 0 4px}
 .item .st{font-size:14px;color:var(--muted);margin:0 0 10px}
 .item p{font-size:16px;line-height:1.7;margin:0;max-width:30em;color:#2c313b}
 .item .pic{justify-self:end;width:100%}
@@ -82,8 +84,8 @@ h3{font-size:clamp(26px,2.4vw,34px);font-weight:800;letter-spacing:-.02em;margin
 /* 문의 */
 .ask{padding:96px 0 104px;border-top:1px solid var(--rule)}
 .ask .in{max-width:560px}
-.ask h3{margin:0 0 18px;line-height:1.3}
-.ask h3 span{white-space:nowrap}
+.ask .sh{margin:0 0 18px}
+.ask .sh span{white-space:nowrap}
 .ask p{font-size:17px;line-height:1.7;margin:0 0 28px;color:#2c313b}
 .ask .tl{margin-top:12px;color:var(--muted);font-weight:500}
 
@@ -101,7 +103,6 @@ footer a{color:var(--muted);display:inline-block;padding:12px 0;min-height:44px}
   .three{grid-template-columns:1fr;border-left:0}
   .unit{border-right:0;border-left:0}
   .cell{border:1px solid var(--rule)}
-  .unit+.unit .cell{border-top:0}
   .txt{padding:20px 0 36px}
   .works{padding:56px 0}
   .item{grid-template-columns:32px minmax(0,1fr)}
@@ -174,27 +175,27 @@ footer a{color:var(--muted);display:inline-block;padding:12px 0;min-height:44px}
 </div>
 
 <section class="works" id="works"><div class="wrap">
-  <h3>만들고 준비하는 것</h3>
+  <h2 class="sh">만들고 준비하는 것</h2>
   <div class="item" id="zet"><span class="n">04</span>
-    <div><h4>제트한글</h4><p class="st">시험 중</p><p>손가락을 그어 한글을 쓰는 아이폰 키보드예요. 쓰던 자판 업데이트가 끊겨서 직접 만들고 있어요.</p></div>
+    <div><h3>제트한글</h3><p class="st">시험 중</p><p>손가락을 그어 한글을 쓰는 아이폰 키보드예요. 쓰던 자판 업데이트가 끊겨서 직접 만들고 있어요.</p></div>
     <div class="pic z frame"><img src="assets/home/zet.webp" width="600" height="338" loading="lazy" decoding="async" alt="제트한글 자판 한 부분"></div>
   </div>
   <div class="item" id="card"><span class="n">05</span>
-    <div><h4>카드 헌터</h4><p class="st">4주 실험</p><p>혼자 사냥하는 방치형 카드 RPG예요. 그림을 입히기 전에 게임 규칙부터 맞추고 있어요.</p></div>
+    <div><h3>카드 헌터</h3><p class="st">4주 실험</p><p>혼자 사냥하는 방치형 카드 RPG예요. 그림을 입히기 전에 게임 규칙부터 맞추고 있어요.</p></div>
     <div class="pic c frame"><img src="assets/home/card-hunter.webp" width="560" height="315" loading="lazy" decoding="async" alt="카드 헌터 카드 드롭 알림 화면"></div>
   </div>
   <div class="item" id="trade"><span class="n">06</span>
-    <div><h4>자동 매매 실험</h4><p class="st">기록 중</p><p>AI 셋이 가상 1,000만 원으로 각자 사고팔아요. 실제 돈은 안 들어요.</p></div>
+    <div><h3>자동 매매 실험</h3><p class="st">기록 중</p><p>AI 셋이 가상 1,000만 원으로 각자 사고팔아요. 실제 돈은 안 들어요.</p></div>
     <div class="pic t frame"><img src="assets/home/trade-chart.webp" width="898" height="525" loading="lazy" decoding="async" alt="자동 매매 실험 수익 그래프"></div>
   </div>
   <div class="item" id="gosranhi"><span class="n">07</span>
-    <div><h4>고스란히</h4><p class="st">준비 중 · 2027.01</p><p>아이들이 필요하다고 한 걸 그대로 사서 보내는 후원 모임이에요. 한 달 만 원, 영수증은 공개해요.</p></div>
+    <div><h3>고스란히</h3><p class="st">준비 중 · 2027.01</p><p>아이들이 필요하다고 한 걸 그대로 사서 보내는 후원 모임이에요. 한 달 만 원, 영수증은 공개해요.</p></div>
     <div class="pic g frame"><img src="assets/home/gosranhi.webp" width="1200" height="675" loading="lazy" decoding="async" alt="고스란히 사이트 첫 화면 글 부분"></div>
   </div>
 </div></section>
 
 <section class="made"><div class="wrap in">
-  <h3 style="margin:0">부탁을 받아 만든 것</h3>
+  <h2 class="sh" style="margin:0">부탁을 받아 만든 것</h2>
   <div>
     <p>정산 엑셀을 은행 대량이체 파일로 바꾸는 Paylist와, 광고 등록부터 정산까지 관리하는 Toprise를 만들었어요. 다른 사례는 jisoar.com에 있어요.</p>
     <a class="tl" href="https://jisoar.com/work/">작업 사례 보기</a>
@@ -202,7 +203,7 @@ footer a{color:var(--muted);display:inline-block;padding:12px 0;min-height:44px}
 </div></section>
 
 <section class="ask"><div class="wrap"><div class="in">
-  <h3><span>맡기고 싶은 일이</span><br><span>있으세요?</span></h3>
+  <h2 class="sh"><span>맡기고 싶은 일이</span><br><span>있으세요?</span></h2>
   <p>지금 하는 일을 알려 주세요. 되는지, 얼마인지, 며칠 걸리는지 알려 드려요.</p>
   <div class="acts"><a class="btn" href="https://jisoar.com/contact/">제작 문의하기</a></div>
   <a class="tl" href="https://www.threads.com/@jisoar.studio" rel="noopener">새 작업과 바뀐 점은 스레드 @jisoar.studio에서 먼저 알려요</a>
