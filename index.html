@@ -2,151 +2,260 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>지소어 작업실</title>
-<meta name="description" content="공장 자동화 엔지니어의 개인 작업실입니다. 설비 화면도 만들고, 게임도 만들고, 쓰던 자판이 업데이트를 멈추면 직접 만들어 봅니다.">
-<meta property="og:title" content="지소어 작업실">
-<meta property="og:description" content="공장 자동화 엔지니어의 개인 작업실입니다. 설비 화면도 만들고, 게임도 만들고, 쓰던 자판이 업데이트를 멈추면 직접 만들어 봅니다.">
-<meta property="og:url" content="https://studio.jisoar.com/">
-<meta property="og:image" content="https://studio.jisoar.com/assets/og.jpg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://jisoar-visits.gsdist.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지소어 작업실 | 만든 것과 만드는 중인 것</title>
+<meta name="description" content="jisoar.com의 작은 작업실이에요. 의뢰받은 일 말고 만들어 보고 싶어서 만드는 것들을 모아 뒀어요. 설비 화면, 한글 자판, 게임, 유튜브 채널까지.">
+<link rel="canonical" href="https://studio.jisoar.com/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/studio27.css?v=20261218c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="지소어 작업실">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://studio.jisoar.com/">
+<meta property="og:title" content="지소어 작업실 | 만든 것과 만드는 중인 것">
+<meta property="og:description" content="jisoar.com의 작은 작업실이에요. 의뢰받은 일 말고 만들어 보고 싶어서 만드는 것들을 모아 뒀어요. 설비 화면, 한글 자판, 게임, 유튜브 채널까지.">
+<meta property="og:image" content="https://studio.jisoar.com/assets/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/fonts/pretendard.css">
+<style>
+:root{--ink:#15171c;--muted:#5b6170;--rule:#e1e4ea;--blue:#174eca;--soft:#f6f7f9;
+  --sans:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.frame{border:1px solid var(--rule);background:#fff}
+
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.top b{font-size:18px;font-weight:700}
+.top a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--muted);text-decoration:none}
+.top a:hover{color:var(--blue)}
+
+/* 첫 화면 */
+.intro{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:end;padding-top:64px;padding-bottom:48px}
+h1{font-size:clamp(30px,4vw,58px);line-height:1.2;font-weight:800;letter-spacing:-.025em;margin:0}
+h1 span{white-space:nowrap}
+.lead{font-size:17px;line-height:1.7;color:var(--muted);margin:0 0 24px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:3px;font-weight:600;font-size:16px;text-decoration:none;background:var(--blue);color:#fff}
+.btn:hover{background:#123fa6}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.btn.line:hover{background:var(--soft)}
+.tl{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.tl:hover{color:var(--blue)}
+
+/* 번호 칸 셋 + 바로 아래 글 */
+.three{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid var(--rule)}
+.unit{border-right:1px solid var(--rule)}
+.cell{position:relative;aspect-ratio:1/1;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:center;background:#fff}
+.cell .n{position:absolute;top:14px;right:16px;font:13px var(--mono);color:var(--ink)}
+.cell svg{width:78%;max-width:320px;height:auto}
+.cell svg text{font-family:var(--sans);font-size:13px;fill:var(--blue);stroke:none}
+.cell svg .k{font-size:14px;font-weight:700;fill:var(--ink)}
+.cell img.kr{width:74%;max-width:340px}
+.cell img.cat{width:62%;max-width:250px}
+.txt{padding:22px 24px 30px}
+.txt h2{font-size:21px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}
+.txt .st{font-size:14px;color:var(--muted);margin:0 0 12px}
+.txt p{font-size:16px;line-height:1.7;margin:0 0 6px;color:#2c313b}
+
+/* 만들고 준비하는 것: 한 줄에 하나 */
+.works{padding:104px 0 80px}
+.sh{font-size:clamp(26px,2.4vw,34px);line-height:1.3;font-weight:800;letter-spacing:-.02em;margin:0 0 36px}
+.item{display:grid;grid-template-columns:48px minmax(0,1fr) 300px;gap:24px;padding:28px 0;border-top:1px solid var(--rule);align-items:start}
+.item:last-child{border-bottom:1px solid var(--rule)}
+.item .n{font:13px var(--mono);color:var(--muted);padding-top:5px}
+.item h3{font-size:19px;font-weight:700;margin:0 0 4px}
+.item .st{font-size:14px;color:var(--muted);margin:0 0 10px}
+.item p{font-size:16px;line-height:1.7;margin:0;max-width:30em;color:#2c313b}
+.item .pic{justify-self:end;width:100%}
+.item .pic.c{max-width:280px}.item .pic.z{max-width:300px}.item .pic.t{max-width:300px}.item .pic.g{max-width:300px}
+
+/* 부탁을 받아 만든 것 */
+.made{padding:72px 0;border-top:1px solid var(--rule)}
+.made .in{display:grid;grid-template-columns:4fr 8fr;gap:48px}
+.made p{font-size:17px;line-height:1.75;margin:0 0 8px;max-width:34em;color:#2c313b}
+
+/* 문의 */
+.ask{padding:96px 0 104px;border-top:1px solid var(--rule)}
+.ask .in{max-width:560px}
+.ask .sh{margin:0 0 18px}
+.ask .sh span{white-space:nowrap}
+.ask p{font-size:17px;line-height:1.7;margin:0 0 28px;color:#2c313b}
+.ask .tl{margin-top:12px;color:var(--muted);font-weight:500}
+
+footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:14px;line-height:1.8;color:var(--muted)}
+footer a{color:var(--muted);display:inline-block;padding:12px 0;min-height:44px}
+
+@media (max-width:1000px){
+  .intro{grid-template-columns:1fr;gap:28px;align-items:start}
+  .item{grid-template-columns:40px minmax(0,1fr) 240px}
+}
+@media (max-width:760px){
+  .wrap{padding-left:20px;padding-right:20px}
+  .intro{padding-top:36px;padding-bottom:36px}
+  h1{font-size:clamp(28px,7.9vw,48px)}
+  .three{grid-template-columns:1fr;border-left:0}
+  .unit{border-right:0;border-left:0}
+  .cell{border:1px solid var(--rule)}
+  .txt{padding:20px 0 36px}
+  .works{padding:56px 0}
+  .item{grid-template-columns:32px minmax(0,1fr)}
+  .item .pic{grid-column:2;justify-self:start}
+  .made .in{grid-template-columns:1fr;gap:16px}
+  .made{padding:56px 0}
+  .ask{padding:64px 0 72px}
+  .acts .btn{flex:1 1 100%;justify-content:center}
+}
+
+/* 2026-12-18 다듬기: 넓은 화면에서 폭·글자 키우기, 상태 점, 지금 시각 */
+.top .right{display:flex;align-items:center;gap:22px}
+.top .now{font:13px var(--mono);color:var(--muted)}
+.top .now::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:8px;vertical-align:1px}
+.top .now.off::before{background:#b9bfca}
+.st{display:flex;align-items:center;gap:8px}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:#b9bfca;flex:none}
+.st.on::before,.st.done::before{background:var(--blue)}
+.st.done{color:var(--blue);font-weight:600}
+.item .pic img{width:100%}
+.item .tl{margin-top:8px}
+/* 큰 화면에서만 키운다. 1000px 이하는 위쪽 폰·태블릿 규칙 그대로 */
+@media (min-width:1001px){
+  .wrap{max-width:clamp(1280px,64vw,1640px)}
+  .intro{padding-top:clamp(64px,5vw,112px);padding-bottom:clamp(48px,3.4vw,72px)}
+  h1{font-size:clamp(30px,4vw,84px)}
+  .lead{font-size:clamp(17px,.35vw + 12.5px,21px)}
+  .cell img.kr{max-width:none;width:70%}
+  .cell img.cat{max-width:none;width:56%}
+  .cell svg{max-width:none;width:72%}
+  .txt{padding:clamp(22px,1.5vw,32px) clamp(24px,1.6vw,36px) clamp(30px,2.4vw,48px)}
+  .txt h2{font-size:clamp(21px,.5vw + 14px,28px);margin-bottom:6px}
+  .txt p,.item p{font-size:clamp(16px,.3vw + 12px,19px)}
+  .txt .st,.item .st{font-size:clamp(14px,.2vw + 11.5px,16px)}
+  .item{grid-template-columns:48px minmax(0,1fr) clamp(300px,22vw,440px);padding:clamp(28px,2vw,40px) 0}
+  .item h3{font-size:clamp(19px,.5vw + 13px,26px)}
+  .item .n{padding-top:clamp(5px,.5vw,10px)}
+  .item .pic,.item .pic.c,.item .pic.z,.item .pic.t,.item .pic.g{max-width:none}
+  .made p,.ask p{font-size:clamp(17px,.3vw + 13px,20px)}
+  .works{padding-top:clamp(104px,7vw,160px)}
+}
+@media (max-width:760px){.item .pic,.item .pic.c,.item .pic.z,.item .pic.t,.item .pic.g{max-width:360px}.top .now{display:none}}
+@media (prefers-reduced-motion:no-preference){.st.on::before{animation:lamp 1.8s steps(1) 3}}
+@keyframes lamp{50%{opacity:.3}}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="top" id="bar"><div class="wrap"><a class="brand" href="./" aria-label="지소어 작업실 홈"><img src="assets/jisoar-logo.svg" alt="JISOAR" width="79" height="22"><span>작업실</span></a><nav aria-label="주요 메뉴" id="menu"><a href="#index">만드는 것</a><a href="https://www.threads.com/@jisoar.studio" target="_blank" rel="noopener">스레드</a><a href="https://www.instagram.com/jisoar.studio/" target="_blank" rel="noopener">인스타그램</a></nav><a class="cta" href="https://jisoar.com/contact/">일 맡기기</a><button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><span aria-hidden="true"></span><span aria-hidden="true"></span></button></div></header>
+
+<header class="top"><div class="wrap">
+  <b>지소어 작업실</b>
+  <span class="right"><span class="now" id="now" hidden></span><a href="https://jisoar.com/">jisoar.com</a></span>
+</div></header>
+
 <main id="main">
-<section class="hero" aria-labelledby="hero-h"><div class="film"><video autoplay muted loop playsinline poster="v3/img/night-window.jpg" src="v3/img/night-window.mp4" aria-label="밤, 램프 아래 모니터와 옆에 앉은 흰 고양이"></video><button type="button" class="motion" id="motion" aria-pressed="false">움직임 멈추기</button><div class="wrap">
+<div class="wrap intro">
+  <h1><span>요즘 만드는 것들을</span><br><span>모아 뒀어요.</span></h1>
   <div>
-    <h1 id="hero-h"><em style="animation-delay:.5s">컨베이어가 왜</em><em style="animation-delay:.68s">멈췄는지 찾다가</em><em style="animation-delay:.86s">아이폰 자판도</em><em style="animation-delay:1.04s">만들었습니다.</em></h1>
-    <p>공장 자동화 엔지니어의 개인 작업실입니다.<br>설비 화면도 만들고, 게임도 만들고, 쓰던 자판이 업데이트를 멈추면 직접 만들어 봅니다.</p>
-    <div class="go"><a class="btn pri" href="#conveyor">작업물 구경하기</a><a class="btn line" href="https://www.threads.com/@jisoar.studio" target="_blank" rel="noopener">스레드에서 제작기 보기</a></div>
-  </div>
-  <div class="deck" id="deck" aria-label="지금 만드는 것 미리 보기">
-    <div class="ticks"><button type="button" aria-label="컨베이어 모니터링 보기" class="on"><span></span></button><button type="button" aria-label="PLC 로직 분석 보기"><span></span></button><button type="button" aria-label="자동 매매 실험 보기"><span></span></button><button type="button" aria-label="카드 헌터 보기"><span></span></button><button type="button" aria-label="AI 사무실 보기"><span></span></button><button type="button" aria-label="제트한글 보기"><span></span></button><button type="button" aria-label="고스란히 보기"><span></span></button></div>
-    <div class="cards">
-      <a class="card on" href="#conveyor"><video src="v3/img/conveyor-overload.mp4" poster="v3/img/conveyor-overload-v.jpg" muted loop playsinline preload="none"></video><span class="meta"><span class="no">NO.01</span><b>컨베이어 모니터링</b><span class="st on">완성</span><i>가상의 컨베이어 라인을 실시간으로 지켜보는 화면</i></span></a>
-      <a class="card" href="#plc" tabindex="-1"><img src="v3/img/plc-trace.jpg" alt=""><span class="meta"><span class="no">NO.02</span><b>PLC 로직 분석</b><span class="st blink">시험 중</span><i>래더를 읽어 알람이 켜지는 조건을 따라가는 도구</i></span></a>
-      <a class="card" href="#trade" tabindex="-1"><img src="v3/img/trade-chart.jpg" alt="" loading="lazy"><span class="meta"><span class="no">NO.03</span><b>자동 매매 실험</b><span class="st blink">기록 중</span><i>AI 셋이 가상 1,000만 원으로 각자 매매하는 실험</i></span></a>
-      <a class="card" href="#card" tabindex="-1"><img src="v3/img/card-card-drop.jpg" alt="" loading="lazy"><span class="meta"><span class="no">NO.04</span><b>카드 헌터</b><span class="st blink">4주 실험</span><i>혼자 사냥하는 방치형 카드 RPG</i></span></a>
-      <a class="card" href="#office" tabindex="-1"><img src="v3/img/office-day.jpg" alt="" loading="lazy"><span class="meta"><span class="no">NO.05</span><b>AI 사무실</b><span class="st off">방향 바꾸는 중</span><i>여러 AI가 일을 나눠 맡는 작업실</i></span></a>
-      <a class="card" href="#zet" tabindex="-1"><img src="v3/img/zet-hangul.jpg" alt="" loading="lazy"><span class="meta"><span class="no">NO.06</span><b>제트한글</b><span class="st blink">시험 중</span><i>손가락을 그어 한글을 쓰는 아이폰 키보드</i></span></a>
-      <a class="card" href="#gosranhi" tabindex="-1"><img src="v3/img/gosranhi-site.jpg" alt="" loading="lazy"><span class="meta"><span class="no">NO.07</span><b>고스란히</b><span class="st off">준비 중</span><i>아이들이 필요하다고 한 걸 그대로 사서 보내는 작은 후원 모임</i></span></a>
+    <p class="lead">jisoar.com의 작은 작업실이에요. 의뢰받은 일 말고, 만들어 보고 싶어서 만드는 것들을 둬요.</p>
+    <div class="acts">
+      <a class="btn" href="#works">작업 구경하기</a>
+      <a class="btn line" href="https://jisoar.com/contact/">제작 문의하기</a>
     </div>
   </div>
+</div>
+
+<div class="wrap">
+<div class="three">
+  <div class="unit" id="office">
+    <div class="cell"><span class="n">01</span>
+      <svg viewBox="0 0 300 260" fill="none" stroke="#174eca" stroke-width="1.25" role="img" aria-label="AI 사무실 흐름: Claude 가 기획부터 운영까지 자리를 나눠 맡고, Codex 와 Gemini 가 검토, 휴대폰으로 결재">
+        <rect x="100" y="4" width="100" height="36"/><text x="150" y="27" text-anchor="middle" class="k">Claude</text>
+        <path d="M150 40v18M26 58h248M26 58v14M88 58v14M150 58v14M212 58v14M274 58v14"/>
+        <rect x="4" y="72" width="44" height="30"/><rect x="66" y="72" width="44" height="30"/><rect x="128" y="72" width="44" height="30"/><rect x="190" y="72" width="44" height="30"/><rect x="252" y="72" width="44" height="30"/>
+        <text x="26" y="92" text-anchor="middle">기획</text><text x="274" y="92" text-anchor="middle">운영</text>
+        <path d="M150 102v30"/><path d="M150 132l-4-7h8z" fill="#174eca"/>
+        <rect x="70" y="134" width="160" height="44"/><text x="150" y="153" text-anchor="middle" class="k">Codex · Gemini</text><text x="150" y="170" text-anchor="middle">검토</text>
+        <path d="M150 178v30"/><path d="M150 208l-4-7h8z" fill="#174eca"/>
+        <rect x="112" y="210" width="76" height="46" rx="6"/><text x="150" y="231" text-anchor="middle">휴대폰</text><text x="150" y="248" text-anchor="middle" class="k">결재</text>
+      </svg>
+    </div>
+    <div class="txt">
+      <h2>AI 사무실</h2><p class="st">방향 바꾸는 중</p>
+      <p>Claude가 기획부터 운영까지 자리를 나눠 맡고, Codex와 Gemini가 그 결과를 검토해요. 저는 휴대폰으로 결재해요.</p>
+      <p>요즘은 AI 팁 카드 자동 게시를 멈추고 직접 만든 것만 올려요.</p>
+      <a class="tl" href="https://www.threads.com/@jisoar.studio" rel="noopener">기록 보기</a>
+    </div>
+  </div>
+  <div class="unit">
+    <div class="cell"><span class="n">02</span><img class="kr" src="assets/home/kreshu.webp" width="800" height="800" fetchpriority="high" alt="크리슈머 웹툰 캐릭터"></div>
+    <div class="txt">
+      <h2>크리슈머</h2>
+      <p>제 유튜브 채널이에요. 게임 개발과 실험을 올려요. AI 직원을 둔 1인 회사라는 설정으로, 직원들이 만드는 과정을 담아요.</p>
+      <a class="tl" href="https://www.youtube.com/channel/UCIh4V0M9cd3kojbO-N9hAkA" rel="noopener">유튜브에서 보기</a>
+    </div>
+  </div>
+  <div class="unit">
+    <div class="cell"><span class="n">03</span><img class="cat" src="assets/home/cats.webp" width="520" height="507" alt="만수와 하양이 사진"></div>
+    <div class="txt">
+      <h2>만수와 하양이</h2>
+      <p>저와 같이 사는 고양이 둘이에요.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<section class="works" id="works"><div class="wrap">
+  <h2 class="sh">만든 것과 만드는 중인 것</h2>
+  <div class="item" id="conveyor"><span class="n">04</span>
+    <div><h3>컨베이어 모니터링</h3><p class="st done">완성</p><p>가상의 컨베이어 라인을 실시간으로 지켜보는 화면이에요. 평소엔 전부 회색이고, 문제가 생긴 곳에만 색이 들어와요.</p></div>
+    <div class="pic frame"><img src="v3/img/conveyor-jam.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="컨베이어 모니터링 화면: 분기 구간 걸림 알람이 뜬 상태"></div>
+  </div>
+  <div class="item" id="plc"><span class="n">05</span>
+    <div><h3>PLC 로직 분석</h3><p class="st on">시험 중</p><p>PLC 프로그램을 읽어서 알람이 어떤 조건에서 켜지는지 입력까지 거꾸로 따라가는 도구예요. 화면은 직접 짠 가상 래더예요.</p></div>
+    <div class="pic frame"><img src="v3/img/plc-trace.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="래더 추적기 화면: 알람 하나의 래더 한 줄과 따라간 조건식"></div>
+  </div>
+  <div class="item" id="zet"><span class="n">06</span>
+    <div><h3>제트한글</h3><p class="st on">시험 중</p><p>손가락을 그어 한글을 쓰는 아이폰 키보드예요. 쓰던 자판 업데이트가 끊겨서 직접 만들고 있어요.</p></div>
+    <div class="pic z frame"><img src="assets/home/zet.webp" width="600" height="338" loading="lazy" decoding="async" alt="제트한글 자판 한 부분"></div>
+  </div>
+  <div class="item" id="card"><span class="n">07</span>
+    <div><h3>카드 헌터</h3><p class="st on">4주 실험</p><p>혼자 사냥하는 방치형 카드 RPG예요. 그림을 입히기 전에 게임 규칙부터 맞추고 있어요.</p></div>
+    <div class="pic c frame"><img src="assets/home/card-hunter.webp" width="560" height="315" loading="lazy" decoding="async" alt="카드 헌터 카드 드롭 알림 화면"></div>
+  </div>
+  <div class="item" id="trade"><span class="n">08</span>
+    <div><h3>자동 매매 실험</h3><p class="st on">2026년 10월 14일부터 기록 중</p><p>AI 셋이 가상 1,000만 원으로 각자 사고팔아요. 실제 돈은 안 들어요.</p></div>
+    <div class="pic t frame"><img src="assets/home/trade-chart.webp" width="898" height="525" loading="lazy" decoding="async" alt="자동 매매 실험 수익 그래프"></div>
+  </div>
+  <div class="item" id="gosranhi"><span class="n">09</span>
+    <div><h3>고스란히</h3><p class="st">준비 중 · 2027.01</p><p>아이들이 필요하다고 한 걸 그대로 사서 보내는 후원 모임이에요. 한 달 만 원, 영수증은 공개해요.</p><a class="tl" href="https://gosranhi.com/" rel="noopener">고스란히 보러 가기</a></div>
+    <div class="pic g frame"><img src="assets/home/gosranhi.webp" width="1200" height="675" loading="lazy" decoding="async" alt="고스란히 사이트 첫 화면 글 부분"></div>
+  </div>
+</div></section>
+
+<section class="made"><div class="wrap in">
+  <h2 class="sh" style="margin:0">부탁을 받아 만든 것</h2>
+  <div>
+    <p>정산 엑셀을 은행 대량이체 파일로 바꾸는 Paylist와, 광고 등록부터 정산까지 관리하는 Toprise를 만들었어요. 다른 사례는 jisoar.com에 있어요.</p>
+    <a class="tl" href="https://jisoar.com/work/">작업 사례 보기</a>
+  </div>
+</div></section>
+
+<section class="ask"><div class="wrap"><div class="in">
+  <h2 class="sh"><span>맡기고 싶은 일이</span><br><span>있으세요?</span></h2>
+  <p>지금 하는 일을 알려 주세요. 되는지, 얼마인지, 며칠 걸리는지 알려 드려요.</p>
+  <div class="acts"><a class="btn" href="https://jisoar.com/contact/">제작 문의하기</a></div>
+  <a class="tl" href="https://www.threads.com/@jisoar.studio" rel="noopener">새 작업과 바뀐 점은 스레드 @jisoar.studio에서 먼저 알려요</a>
 </div></div></section>
-
-<section class="index" id="index" aria-labelledby="index-h"><div class="wrap">
-  <h2 id="index-h">지금 만드는 것</h2>
-  <ol class="rows">
-    <li><a class="row" href="#conveyor"><span class="no">01</span><b>컨베이어 모니터링</b><p>가상의 컨베이어 라인을 실시간으로 지켜보는 화면</p><span class="st on">완성</span></a></li>
-    <li><a class="row" href="#plc"><span class="no">02</span><b>PLC 로직 분석</b><p>래더를 읽어 알람이 켜지는 조건을 따라가는 도구</p><span class="st blink">시험 중</span></a></li>
-    <li><a class="row" href="#trade"><span class="no">03</span><b>자동 매매 실험</b><p>AI 셋이 가상 1,000만 원으로 각자 매매하는 실험</p><span class="st blink">기록 중</span></a></li>
-    <li><a class="row" href="#card"><span class="no">04</span><b>카드 헌터</b><p>혼자 사냥하는 방치형 카드 RPG</p><span class="st blink">4주 실험</span></a></li>
-    <li><a class="row" href="#office"><span class="no">05</span><b>AI 사무실</b><p>여러 AI가 일을 나눠 맡는 작업실</p><span class="st off">방향 바꾸는 중</span></a></li>
-    <li><a class="row" href="#zet"><span class="no">06</span><b>제트한글</b><p>손가락을 그어 한글을 쓰는 아이폰 키보드</p><span class="st blink">시험 중</span></a></li>
-    <li><a class="row" href="#gosranhi"><span class="no">07</span><b>고스란히</b><p>아이들이 필요하다고 한 걸 그대로 사서 보내는 작은 후원 모임</p><span class="st off">준비 중</span></a></li>
-  </ol>
-</div></section>
-
-<section class="work" id="conveyor" aria-labelledby="conveyor-h"><div class="wrap">
-    <div class="work-head"><span class="no">NO.01</span><h2 id="conveyor-h">컨베이어 모니터링</h2><span class="st on">완성</span></div>
-    <p class="one">공장은 가짜지만, 고장은 제법 현실적입니다.</p>
-    <dl><dt>지금</dt><dd>Node-RED로 투입·이송·분기·배출 4구간을 흉내 내고, ThingsBoard로 상태·전류·알람을 한 화면에 모았어요. 평소엔 전부 회색이고, 문제가 생긴 곳에만 색이 들어와요.</dd>
-        <dt>다음</dt><dd>하루치 운전 기록을 쌓아 시간대별 가동률 보여 주기.</dd></dl>
-    <div class="sheet">
-      <figure><video src="v3/img/conveyor-overload.mp4" poster="v3/img/conveyor-overload-v.jpg" width="1200" height="750" controls muted loop playsinline preload="none" data-auto aria-label="이송 전류가 오르다 경고 뒤 과부하로 정지하고 복구되는 18초 영상"></video><figcaption>과부하: 경고에서 정지, 복구까지 · 4배속</figcaption></figure>
-      <figure><video src="v3/img/conveyor-jam.mp4" poster="v3/img/conveyor-jam.jpg" width="1200" height="750" controls muted loop playsinline preload="none" data-auto aria-label="분기 걸림부터 복구까지 15초 영상"></video><figcaption>분기 걸림에서 복구까지 · 3배속</figcaption></figure>
-      <figure><video src="v3/img/conveyor-estop.mp4" poster="v3/img/conveyor-estop.jpg" width="1200" height="750" controls muted loop playsinline preload="none" data-auto aria-label="비상정지부터 다시 돌기까지 12초 영상"></video><figcaption>비상정지 · 3배속</figcaption></figure>
-    </div>
-  </div></section>
-
-  <div class="mid"><div class="wrap"><p><b>다음 기록</b>새 작품과 바뀐 점은 스레드에서 먼저 알려요.</p><a class="btn line" href="https://www.threads.com/@jisoar.studio" target="_blank" rel="noopener">스레드에서 다음 작업 보기</a></div></div>
-
-  <section class="work" id="plc" aria-labelledby="plc-h"><div class="wrap">
-    <div class="work-head"><span class="no">NO.02</span><h2 id="plc-h">PLC 로직 분석</h2><span class="st blink">시험 중</span></div>
-    <p class="one">알람 하나가 켜지기까지</p>
-    <dl><dt>지금</dt><dd>PLC 프로그램을 읽어서, 알람 비트가 어떤 접점 조건에서 켜지는지 입력까지 거꾸로 따라가요. 대시보드에 등록한 알람과 맞대 보고, 프로그램에 없는 알람도 찾아내요. 화면은 직접 짠 가상 래더예요.</dd>
-        <dt>다음</dt><dd>공개된 예제 프로그램으로 읽기 시험 늘리기.</dd></dl>
-    <div class="sheet">
-      <figure><img src="v3/img/plc-trace.jpg" width="1200" height="750" loading="lazy" alt="래더 추적기 화면: 분기 상자 걸림 알람 M901 의 래더 한 줄(타이머, 자기유지, 리셋 버튼)과 입력까지 따라간 조건식"><figcaption>분기 걸림 알람: 타이머·자기유지·리셋까지 따라감</figcaption></figure>
-      <figure><img src="v3/img/plc-missing.jpg" width="1200" height="750" loading="lazy" alt="래더 추적기 화면: 등록한 알람 M905 가 프로그램 안에서 켜는 곳이 없다고 빨간색으로 표시"><figcaption>등록은 했는데 프로그램에 없는 알람</figcaption></figure>
-    </div>
-  </div></section>
-
-  <div class="group-head"><div class="wrap">
-    <h2>퇴근하고는 이런 걸 만듭니다.</h2>
-    <p>손가락을 그어 쓰는 한글 자판, 몬스터 카드를 모으는 게임, AI끼리 벌이는 가상 투자 실험도 있습니다.</p>
-  </div></div>
-
-  <section class="work" id="trade" aria-labelledby="trade-h"><div class="wrap">
-    <div class="work-head"><span class="no">NO.03</span><h2 id="trade-h">자동 매매 실험</h2><span class="st blink">10월 14일부터 기록 중</span></div>
-    <p class="one">AI 셋이 가상 1,000만 원으로 각자 매매하는 실험</p>
-    <dl><dt>지금</dt><dd>Claude, Codex, 둘의 협업이 국내 주식·미국 주식·코인에서 각자 사고팔고, 그냥 사서 들고 있었을 때와 매일 비교해요. 국내 주식은 다섯 계좌 중 하나만 이익이고, 그래도 모두 그냥 들고 있었을 때보다는 덜 잃었어요.</dd>
-        <dt>다음</dt><dd>한 달 더 기록하고, 수수료까지 넣은 성적표 정리.</dd>
-        <dt>참고</dt><dd>실제 돈이 들지 않는 가상 매매예요. 투자 권유가 아니에요.</dd></dl>
-    <div class="sheet">
-      <figure><img src="v3/img/trade-chart.jpg" width="898" height="525" loading="lazy" alt="자동 매매 실험 대시보드: 최근 7일 계좌별 누적 수익률 선 그래프, 점선은 그냥 보유 기준"><figcaption>최근 7일 누적 수익률 · 점선이 그냥 보유</figcaption></figure>
-      <figure><img src="v3/img/trade-accounts.jpg" width="898" height="400" loading="lazy" alt="국내 주식 계좌 다섯 개의 평가금, 수익률, 그냥 보유 대비, 최대 낙폭, 거래 수 표"><figcaption>계좌별 성적표</figcaption></figure>
-    </div>
-  </div></section>
-
-  <section class="work" id="card" aria-labelledby="card-h"><div class="wrap">
-    <div class="work-head"><span class="no">NO.04</span><h2 id="card-h">카드 헌터</h2><span class="st blink">4주 실험</span></div>
-    <p class="one">혼자 사냥하는 방치형 카드 RPG</p>
-    <dl><dt>지금</dt><dd>몬스터마다 카드가 떨어지고, 꽂는 칸에 따라 효과가 달라져요. 그림 입히기 전, 규칙부터 맞추는 중.</dd>
-        <dt>다음</dt><dd>몬스터 카드 그림.</dd></dl>
-    <div class="sheet">
-      <figure><img src="v3/img/card-card-drop.jpg" width="1200" height="675" loading="lazy" alt="회색 상자 판 게임 화면: 등급별 카드 다섯 장이 떨어지고 신화 카드 알림"><figcaption>카드가 떨어지는 순간</figcaption></figure>
-      <figure><img src="v3/img/card-gear-cards.jpg" width="1200" height="675" loading="lazy" alt="장비 칸마다 몬스터 카드를 끼운 창"><figcaption>장비 칸에 카드 꽂기</figcaption></figure>
-      <figure><img src="v3/img/card-shop-gacha.jpg" width="1200" height="675" loading="lazy" alt="카드 상인의 골드 뽑기 창"><figcaption>골드로 카드 뽑기 · 그림 입히기 전</figcaption></figure>
-    </div>
-  </div></section>
-
-  <section class="work" id="office" aria-labelledby="office-h"><div class="wrap">
-    <div class="work-head"><span class="no">NO.05</span><h2 id="office-h">AI 사무실</h2><span class="st off">방향 바꾸는 중</span></div>
-    <p class="one">여러 AI가 일을 나눠 맡는 작업실</p>
-    <dl><dt>지금</dt><dd>AI 팁 카드를 매일 자동으로 올리던 걸 멈추고, 직접 만든 것만 올리기로 바꿨어요.</dd>
-        <dt>다음</dt><dd>바뀐 방식으로 첫 게시물.</dd></dl>
-    <div class="sheet">
-      <figure><img src="v3/img/office-day.jpg" width="1200" height="475" loading="lazy" alt="도트 그림 사무실 낮 장면, 통창 밖 강과 도시, 자리에서 일하는 직원 둘"><figcaption>낮의 사무실 · 11월 초</figcaption></figure>
-      <figure><img src="v3/img/office-night.jpg" width="1200" height="475" loading="lazy" alt="같은 사무실의 밤 장면"><figcaption>밤의 사무실</figcaption></figure>
-    </div>
-  </div></section>
-
-  <section class="work" id="zet" aria-labelledby="zet-h"><div class="wrap">
-    <div class="work-head"><span class="no">NO.06</span><h2 id="zet-h">제트한글</h2><span class="st blink">시험 중</span></div>
-    <p class="one">손가락을 그어 한글을 쓰는 아이폰 키보드</p>
-    <dl><dt>지금</dt><dd>쓰던 제스처 자판 업데이트가 끊겨 직접 다시 만드는 중. 시뮬레이터에서 손동작 시험 25개 통과.</dd>
-        <dt>다음</dt><dd>실제 아이폰에서 써 보기. 먼저 써 볼 분은 스레드로 말 걸어 주세요.</dd></dl>
-    <div class="sheet">
-      <figure><img src="v3/img/zet-hangul.jpg" width="1170" height="774" loading="lazy" alt="제트한글 한글 자판: 키마다 위아래 좌우로 밀면 나오는 글자가 적힌 3x4 배열"><figcaption>한글 · 코드 기준 화면</figcaption></figure>
-      <figure><img src="v3/img/zet-english.jpg" width="1170" height="774" loading="lazy" alt="제트한글 영문 쿼티 자판"><figcaption>영문</figcaption></figure>
-      <figure><img src="v3/img/zet-numbers.jpg" width="1170" height="774" loading="lazy" alt="제트한글 숫자 자판"><figcaption>숫자 · 실제 폰 캡처는 곧</figcaption></figure>
-    </div>
-  </div></section>
-
-  <section class="work" id="gosranhi" aria-labelledby="gosranhi-h"><div class="wrap">
-    <div class="work-head"><span class="no">NO.07</span><h2 id="gosranhi-h">고스란히</h2><span class="st off">준비 중 · 2027.01</span></div>
-    <p class="one">아이들이 필요하다고 한 걸 그대로 사서 보내는 작은 후원 모임</p>
-    <dl><dt>지금</dt><dd>창립 회원 모집. 한 달 만 원씩 모아 직접 사서 보내고 영수증까지 공개.</dd>
-        <dt>다음</dt><dd>2027년 1월 첫 전달.</dd></dl>
-    <div class="sheet">
-      <figure><img src="v3/img/gosranhi-site.jpg" width="900" height="1125" loading="lazy" alt="고스란히 사이트 첫 화면"><figcaption>gosranhi.com</figcaption></figure>
-    </div>
-    <a class="btn line out" href="https://gosranhi.com/" target="_blank" rel="noopener">고스란히 보러 가기</a>
-  </div></section>
-
-  
-<section class="end" aria-labelledby="end-h"><div class="wrap">
-  <h2 id="end-h">만들다 만 것도<br>여기 둡니다.</h2>
-  <p>아직 그림이 없는 게임도 있고, 실제 아이폰에서 써 봐야 하는 자판도 있습니다. <br>만들다가 방향을 바꾼 프로젝트도 있습니다.<br>어디까지 만들었는지, 뭐가 걸렸는지, 다음엔 뭘 해볼지 적어 둡니다.</p>
-  <a class="btn pri" href="https://www.threads.com/@jisoar.studio" target="_blank" rel="noopener">스레드에서 다음 작업 보기</a><a class="btn line" href="https://jisoar.com/contact/">회사에 필요한 프로그램 문의하기</a>
-</div></section>
 </main>
-<footer class="foot"><div class="wrap"><span>© 2026 JISOAR · 지소어 · 사업자등록번호 294-03-01774</span><span><a href="https://jisoar.com/contact/">일 맡기실 분은 jisoar.com</a><a href="https://www.threads.com/@jisoar.studio" target="_blank" rel="noopener">스레드</a><a href="https://www.instagram.com/jisoar.studio/" target="_blank" rel="noopener">인스타그램</a></span></div></footer>
-<script src="assets/studio27.js?v=20261218c" defer></script>
+
+<footer><div class="wrap">
+  지소어 작업실 · 일 맡기기는 <a href="https://jisoar.com/">jisoar.com</a> · <a href="https://www.threads.com/@jisoar.studio" rel="noopener">스레드</a>·<a href="https://www.instagram.com/jisoar.studio/" rel="noopener">인스타그램</a> @jisoar.studio · <a href="https://jisoar.com/about/">사업자 정보</a>
+</div></footer>
+<script src="assets/studio.js?v=20261218" defer></script>
 <script src="assets/visit.js?v=20261201" defer></script>
 </body>
 </html>
